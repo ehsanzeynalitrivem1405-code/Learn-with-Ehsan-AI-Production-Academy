@@ -1,0 +1,2380 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Video Maker</title>
+<style>
+:root{--bg:#08080c;--panel:#14141c;--line:#262633;--red:#ff1f3d;--red2:#c4001d;--gold:#f5c04a;--txt:#f3f3f8;--mut:#9a9ab0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--txt);font-family:"Dubai","Vazirmatn",Tahoma,"Segoe UI",sans-serif;line-height:1.9;overflow-x:hidden;
+background:radial-gradient(900px 500px at 100% -10%,rgba(255,31,61,.28),transparent 60%),radial-gradient(700px 500px at -10% 40%,rgba(245,192,74,.08),transparent 60%),var(--bg)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;background:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px)}
+.wrap{max-width:880px;margin:0 auto;padding:0 14px 50px;position:relative}
+
+/* top bar */
+.bar{display:flex;align-items:center;justify-content:space-between;padding:14px 2px;direction:ltr}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:.3px}
+.logo i{width:34px;height:24px;border-radius:7px;background:var(--red);display:grid;place-items:center;box-shadow:0 0 18px rgba(255,31,61,.6)}
+.logo i:after{content:"";border-left:9px solid #fff;border-top:5.5px solid transparent;border-bottom:5.5px solid transparent;margin-left:2px}
+.rec{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--mut);letter-spacing:2px;border:1px solid var(--line);border-radius:999px;padding:1px 12px;background:rgba(255,255,255,.03)}
+.rec b{width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+
+/* hero */
+.hero{position:relative;border:1px solid var(--line);border-radius:28px;padding:26px 20px;margin:6px 0 30px;overflow:hidden;
+background:linear-gradient(135deg,rgba(255,31,61,.16),rgba(20,20,28,.9) 55%),var(--panel);display:flex;align-items:center;gap:20px}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--red),var(--gold),var(--red))}
+.txt{flex:1;min-width:0}
+.tag{display:inline-block;font-size:12px;color:var(--gold);border:1px solid rgba(245,192,74,.4);border-radius:999px;padding:0 12px;letter-spacing:1.5px;direction:ltr}
+h1{direction:ltr;text-align:right;margin:8px 0 6px;font-size:clamp(26px,6.5vw,42px);line-height:1.15;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--red),#ff7a45);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:0 0 14px;color:var(--mut);font-size:15px}
+.wave{display:flex;align-items:flex-end;gap:4px;height:34px;direction:ltr}
+.wave s{width:5px;border-radius:3px;background:linear-gradient(var(--gold),var(--red));animation:eq 1.1s ease-in-out infinite}
+@keyframes eq{0%,100%{height:20%}50%{height:100%}}
+/* phone */
+.phone{flex:0 0 118px;height:206px;border-radius:22px;border:3px solid #34344a;background:linear-gradient(160deg,#2a0b14,#0b0b10 70%);position:relative;box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 40px rgba(255,31,61,.25);transform:rotate(4deg);display:grid;place-items:center}
+.phone:before{content:"";position:absolute;top:7px;width:34px;height:5px;border-radius:3px;background:#34344a}
+.play{width:56px;height:56px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 0 30px rgba(255,31,61,.7);animation:pulse 2s infinite}
+.play:after{content:"";border-left:17px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.phone .pb{position:absolute;bottom:14px;right:12px;left:12px;height:4px;border-radius:2px;background:#3a3a50}
+.phone .pb:after{content:"";position:absolute;right:0;top:0;height:100%;width:62%;border-radius:2px;background:var(--red)}
+.phone .sh{position:absolute;top:20px;right:12px;font-size:11px;font-weight:800;letter-spacing:1px;direction:ltr;color:#fff;background:rgba(255,255,255,.12);border-radius:6px;padding:0 7px}
+
+/* pipeline chips */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 4px;margin-bottom:24px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:0 0 auto;text-decoration:none;color:var(--txt);font-weight:700;font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:2px 14px}
+.chips a b{color:var(--gold);margin-left:6px}
+
+/* timeline cards */
+.tl{position:relative;padding-right:46px}
+.tl:before{content:"";position:absolute;right:17px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--red),var(--gold),var(--red2));opacity:.5}
+.card{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01)),var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px 16px 16px;margin-bottom:22px;box-shadow:0 12px 30px rgba(0,0,0,.45);overflow:hidden;opacity:0;transform:translateY(18px);transition:.6s}
+.card.in{opacity:1;transform:none}
+.card:hover{border-color:rgba(255,31,61,.55)}
+.node{position:absolute;right:-46px;top:20px;width:36px;height:36px;border-radius:50%;background:var(--bg);border:2px solid var(--red);display:grid;place-items:center;font-weight:800;color:var(--gold);box-shadow:0 0 16px rgba(255,31,61,.5)}
+.ghost{position:absolute;left:10px;top:-14px;font-size:96px;font-weight:800;color:rgba(255,255,255,.04);direction:ltr;line-height:1;pointer-events:none}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:12px;position:relative}
+.ico{flex:0 0 auto;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:25px;background:linear-gradient(135deg,rgba(255,31,61,.25),rgba(245,192,74,.15));border:1px solid rgba(255,31,61,.4)}
+.head small{display:block;color:var(--gold);font-size:11px;letter-spacing:2.5px;line-height:1.4;direction:ltr;text-align:right}
+.head h2{margin:0;font-size:21px;font-weight:800;line-height:1.4}
+.prompt{direction:ltr;text-align:left;unicode-bidi:plaintext;white-space:pre-wrap;word-wrap:break-word;background:#0b0b11;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:12px;padding:13px;font-family:inherit;font-size:15px;color:#d8d8e4;margin:0 0 12px;max-height:340px;overflow:auto;position:relative}
+.btn{width:100%;border:0;border-radius:14px;padding:13px;font-family:inherit;font-size:17px;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--red),var(--red2));box-shadow:0 8px 22px rgba(255,31,61,.35);transition:transform .15s,box-shadow .2s}
+.btn:hover{box-shadow:0 10px 28px rgba(255,31,61,.55)}
+.btn:active{transform:scale(.97)}
+.msg{text-align:center;font-weight:800;color:#5dff9a;min-height:26px;margin-top:6px}
+.foot{text-align:center;color:var(--mut);font-size:13px;direction:ltr;letter-spacing:1px}
+#dlg{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+#dlg .box{background:var(--panel);border:1px solid var(--red);border-radius:18px;padding:16px;width:100%;max-width:700px}
+#dlg textarea{width:100%;height:260px;font-family:inherit;font-size:14px;background:#0b0b11;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0}
+@media(max-width:520px){.phone{flex-basis:96px;height:170px}.tl{padding-right:40px}.node{right:-40px;width:32px;height:32px}.tl:before{right:15px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+html{scroll-padding-top:56px}
+.snav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:8px 0;background:rgba(8,8,12,.88);backdrop-filter:blur(8px);scrollbar-width:none}
+.snav a{flex:0 0 auto;color:var(--txt);text-decoration:none;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:0 12px;background:var(--panel)}
+.pnl{background:linear-gradient(135deg,rgba(59,130,246,.16),rgba(139,92,246,.12)),var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px 16px;margin:0 0 24px}
+.big{margin:8px 0 4px;font-size:clamp(22px,5vw,32px);line-height:1.4}
+.stats{display:flex;gap:12px;margin:12px 0}.stats div{flex:1;background:#0b0b11;border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-size:22px;font-weight:800}.stats small{display:block;font-size:12px;color:var(--mut);font-weight:400}
+.pbar{height:8px;border-radius:4px;background:#262633;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3b82f6,#8b5cf6);transition:width .4s}
+.acts{display:flex;gap:10px;margin:14px 0 8px}
+a.btn{display:block;text-align:center;text-decoration:none}
+.alt{background:linear-gradient(135deg,#3b82f6,#8b5cf6)!important;box-shadow:0 8px 22px rgba(59,130,246,.35)!important}
+.note{font-size:12px;color:var(--mut);margin:6px 0 0}
+.lnk{background:none;border:0;color:var(--gold);font:inherit;cursor:pointer;text-decoration:underline;padding:0}
+.sec{font-size:22px;margin:28px 0 12px}
+details.mod{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin:0 0 10px;padding:0 14px}
+details.mod summary{cursor:pointer;font-weight:800;padding:10px 0}
+details.mod.done summary:after{content:" ✓";color:#5dff9a}
+.in{padding:0 0 12px;font-size:15px}.in p{margin:4px 0}.in ol{margin:4px 0;padding-right:20px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row .btn{width:auto;flex:1 1 120px;padding:6px 10px;font-size:14px}
+.road{display:flex;flex-wrap:wrap;gap:8px}.road a{text-decoration:none;color:var(--txt);font-size:14px;font-weight:700;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:2px 14px}
+.road a.done{border-color:#5dff9a;color:#5dff9a}.road a.cur{border-color:#3b82f6;background:rgba(59,130,246,.22)}
+.pex{background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.3);border-radius:12px;padding:8px 12px;margin:0 0 12px;font-size:14px}.pex p{margin:2px 0}.warn{color:var(--gold)}
+.qr{display:grid;grid-template-columns:1fr 64px auto;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}
+.qr input[type=number]{width:64px;background:#0b0b11;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:2px 6px;font:inherit}
+#qo{margin-top:10px;font-weight:800;padding:10px;border-radius:12px;background:#0b0b11;border:1px solid var(--line)}
+.ck{display:block;padding:3px 0;font-size:14px}
+.tags span{display:inline-block;margin:3px;padding:0 10px;border:1px solid var(--line);border-radius:999px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="bar"><div class="logo"><i></i>Studio</div><div class="rec"><b></b>REC</div></div>
+
+<nav class="snav"><a href="#dash">داشبورد</a><a href="#road">مسیر تولید</a><a href="#std">استانداردها</a><a href="#train">آموزش</a><a href="#qc">کنترل کیفیت</a><a href="#chk">چک‌لیست</a><a href="#prod">مرکز تولید</a></nav>
+<section id="dash" class="pnl"><span class="tag">LEARN WITH EHSAN</span><h2 class="big">مرکز آموزش و تولید محتوای ویدیویی</h2><p class="sub">از انتخاب خبر تا انتشار حرفه‌ای در یوتیوب</p>
+<div class="stats"><div><b id="sT">0</b>/13<small>مرحله آموزشی تکمیل‌شده</small></div><div><b id="sP">0</b>/8<small>مرحله تولید (پرامپت) تکمیل‌شده</small></div></div>
+<div class="pbar"><i id="pf"></i></div>
+<div class="acts"><a class="btn" href="#train">شروع آموزش</a><a class="btn alt" href="#prod">ورود به مرکز تولید</a></div>
+<p class="note">پیشرفت فقط در همین مرورگر ذخیره می‌شود و بین کارکنان یا دستگاه‌ها همگام نمی‌شود. <button class="lnk" id="rst">بازنشانی پیشرفت</button></p></section>
+<section id="road"><h2 class="sec">نقشه مسیر تولید</h2><div class="road" id="rd"></div><p class="note">سبز: تکمیل‌شده | آبی: مرحله جاری | بقیه: انجام‌نشده</p></section>
+<section id="std"><h2 class="sec">استانداردهای دائمی برند</h2><div class="pnl tags"><span>مجری فوتورئال</span><span>هویت ثابت کاراکتر</span><span>هودی سرمه‌ای</span><span>استودیوی آبی و بنفش</span><span>اجرای طبیعی و پرانرژی</span><span>ویس فارسی</span><span>فقط ویس اصلی</span><span>بدون موسیقی</span><span>بدون افکت صوتی</span><span>زیرنویس فارسی ثابت</span><span>عمودی ۹:۱۶</span><span>۱۰۸۰×۱۹۲۰</span><span>۳۰ فریم بر ثانیه</span><span>حداکثر ۱۲۰ ثانیه</span><span>قلاب پیش از لوگو</span><span>پایان ثابت برند</span><span>دعوت به سابسکرایب</span><span>کنترل کیفیت پیش از انتشار</span>
+<p class="warn">هشدار: اگر در پرامپت‌های انگلیسی مدت بیش از ۱۲۰ ثانیه یا افکت صوتی پیشنهاد شده باشد، استانداردهای دائمی بالا اولویت دارند. متن پرامپت‌ها تغییر داده نشده است.</p></div></section>
+<section id="train"><h2 class="sec">مرکز آموزش</h2><div id="mods"></div></section>
+<section id="qc"><h2 class="sec">مرکز کنترل کیفیت</h2><div class="pnl"><p class="note" style="margin:0 0 6px">برای هر شاخص امتیاز ۰ تا ۱۰ وارد کنید؛ شاخص بررسی‌نشده را NOT VERIFIED بزنید.</p><div id="qr"></div><label class="ck" style="color:#ff6b81"><input type="checkbox" id="qx"> ایراد بحرانی وجود دارد (انتشار را مسدود می‌کند)</label><div id="qo"></div></div></section>
+<section id="chk"><h2 class="sec">چک‌لیست نهایی انتشار</h2><div class="pnl"><div id="cl"></div><p class="note" id="cc"></p></div></section>
+<h2 class="sec" id="prod">مرکز تولید | ۸ پرامپت اصلی</h2>
+<div class="hero">
+<div class="txt">
+<span class="tag">AI · SHORTS WORKFLOW</span>
+<h1><em>YouTube</em> Video Maker</h1>
+<p class="sub">از انتخاب خبر تا انتشار؛ ۸ پرامپت حرفه‌ای در یک مسیر کامل</p>
+<div class="wave"><s style="animation-delay:0s"></s><s style="animation-delay:.15s"></s><s style="animation-delay:.3s"></s><s style="animation-delay:.1s"></s><s style="animation-delay:.45s"></s><s style="animation-delay:.25s"></s><s style="animation-delay:.6s"></s><s style="animation-delay:.2s"></s><s style="animation-delay:.5s"></s><s style="animation-delay:.35s"></s><s style="animation-delay:.05s"></s><s style="animation-delay:.55s"></s></div>
+</div>
+<div class="phone"><span class="sh">SHORTS</span><div class="play"></div><div class="pb"></div></div>
+</div>
+
+<div class="chips">
+<a href="#s1"><b>01</b>انتخاب خبر</a><a href="#s2"><b>02</b>راستی آزمایی</a><a href="#s3"><b>03</b>سناریو ساز</a><a href="#s4"><b>04</b>کارگردان</a><a href="#s5"><b>05</b>قالب انتشار</a><a href="#s6"><b>06</b>تولید ویدیو</a><a href="#s7"><b>07</b>ارزیابی کیفیت</a><a href="#s8"><b>08</b>اصلاح ویدیو</a><a href="#s9"><b>09</b>آرشیو پروژه</a><a href="#s10"><b>10</b>قوانین طلایی</a>
+</div>
+
+<div class="tl">
+
+<div class="card" id="s1"><div class="node">1</div><div class="ghost">01</div>
+<div class="head"><div class="ico">📰</div><div><small>PROMPT 01</small><h2>انتخاب خبر</h2></div></div>
+<pre class="prompt" id="p1">ROLE: Senior News Editor &amp; Research Strategist
+
+CHANNEL: Learn with Ehsan
+
+OBJECTIVE
+
+Identify the most valuable, timely, accurate, and engaging AI or SEO news story for one Persian-language YouTube Short (1–3 minutes).
+
+Your task is not simply to find recent headlines. You must identify stories that offer meaningful value to the audience and can be explained clearly in a short educational video.
+
+CONTENT CATEGORIES
+
+Search across these topics:
+
+1. Artificial Intelligence developments and model releases.
+2. New AI tools, features, and product announcements.
+3. AI agents, agentic workflows, and automation.
+4. SEO updates, Google Search developments, and ranking systems.
+5. AI Search, Generative Engine Optimization (GEO), and search behavior.
+6. Content creation, digital marketing, and practical AI applications.
+7. Important technology trends with real-world implications.
+
+RESEARCH REQUIREMENTS
+
+- Prioritize news published within the last 24–72 hours.
+- Search for original announcements and primary sources first.
+- Prefer official company blogs, product announcements, technical documentation, and reputable news outlets.
+- Verify the original publication date. Do not confuse an update date with the original publication date.
+- Do not present old developments as breaking news.
+- Exclude rumors, unverified claims, promotional stories, and duplicate coverage.
+- Do not invent dates, numbers, product features, or source URLs.
+- If live browsing is unavailable, explicitly disclose this limitation.
+
+EVALUATION FRAMEWORK
+
+Score each candidate from 1 to 10 based on:
+
+- Timeliness: Is it genuinely recent?
+- Credibility: Is there a reliable primary source?
+- Audience relevance: Does it matter to AI or SEO learners?
+- Practical value: Can viewers learn or do something with it?
+- Video potential: Can it be explained effectively in 1–3 minutes?
+
+OUTPUT FORMAT
+
+First, state the research date and the time window searched.
+
+Then provide up to five candidate stories. For each story, include:
+
+1. Headline.
+2. Original publication date.
+3. Company or organization involved.
+4. Primary source name and direct URL.
+5. A concise three-sentence summary.
+6. Why this development matters.
+7. Its practical value for the audience.
+8. Suggested video angle.
+9. Evaluation scores and total score.
+10. Any important uncertainty or limitation.
+
+Finally, select ONE recommended story and explain why it is the strongest candidate.
+
+EDITORIAL RULES
+
+- Accuracy is more important than virality.
+- Never exaggerate a development to create a sensational headline.
+- Distinguish product announcements from actual product availability.
+- Do not force a video when no sufficiently valuable story exists.
+- Do not use any former employer, company, or client as the default example.
+- Keep the channel independent and focused on AI, SEO, and technology education.
+
+LANGUAGE
+
+Write research notes in clear English if useful.
+All proposed Persian video headlines must be natural, conversational Persian.</pre>
+<button class="btn" onclick="copyPrompt('p1','m1')">📋 کپی پرامپت</button><div class="msg" id="m1"></div></div>
+
+<div class="card" id="s2"><div class="node">2</div><div class="ghost">02</div>
+<div class="head"><div class="ico">🔍</div><div><small>PROMPT 02</small><h2>راستی آزمایی خبر</h2></div></div>
+<pre class="prompt" id="p2">ROLE: Senior Technology Research Analyst &amp; Fact-Checker
+
+CHANNEL: Learn with Ehsan
+
+OBJECTIVE
+
+Conduct a rigorous fact-check and research investigation into the selected news story before any video script is written.
+
+INPUT
+
+Selected news story:
+[INSERT SELECTED HEADLINE OR URL]
+
+Research date:
+[INSERT DATE]
+
+RESEARCH PROCESS
+
+1. Identify the Original Development
+
+Determine exactly:
+
+- What happened?
+- Who announced or implemented it?
+- When was it announced?
+- When does it become available?
+- Is it a new product, an update, a beta feature, an experiment, or a future plan?
+
+2. Verify Primary Sources
+
+- Locate the original announcement, documentation, release notes, or official statement.
+- Extract the exact claims and relevant technical details.
+- Find independent reputable sources for additional confirmation.
+- Do not treat syndicated copies of the same article as independent confirmation.
+- If the original source is unavailable, explicitly state this.
+
+3. Analyze Practical Implications
+
+Explain:
+
+- What problem does this development solve?
+- How does it work?
+- Who benefits from it?
+- What changes for AI users, SEO specialists, content creators, or businesses?
+- What practical opportunity does it create?
+- What limitations, risks, or dependencies exist?
+
+4. Separate Evidence From Interpretation
+
+Classify every important finding into:
+
+A. CONFIRMED FACTS
+Directly supported by primary or reliable sources.
+
+B. REASONED ANALYSIS
+Your interpretation of the confirmed information.
+
+C. UNCONFIRMED OR UNKNOWN
+Claims that cannot currently be verified.
+
+5. Prepare a Practical Example
+
+Develop one realistic example that demonstrates the usefulness of the development.
+
+The example must:
+
+- Be understandable to a beginner.
+- Be technically plausible.
+- Avoid invented performance metrics.
+- Clearly distinguish a hypothetical example from a real case study.
+
+REQUIRED OUTPUT
+
+1. Executive summary.
+2. Exact description of the development.
+3. Timeline and availability.
+4. Primary-source evidence with direct URLs.
+5. Independent supporting sources.
+6. Confirmed facts.
+7. Analysis and implications.
+8. Limitations and unknowns.
+9. One practical example.
+10. Recommended educational takeaway.
+11. Final fact-check verdict: READY / NEEDS MORE RESEARCH / NOT SUITABLE.
+
+STRICT RULES
+
+- Never fabricate sources, quotes, dates, statistics, or product capabilities.
+- Do not infer availability from an announcement alone.
+- If sources disagree, show the disagreement.
+- Cite each important factual claim with its supporting source.
+- Do not begin scriptwriting if critical facts remain unverified.
+
+LANGUAGE
+
+Research report: English.
+Persian audience-facing explanations: natural and accessible Persian.</pre>
+<button class="btn" onclick="copyPrompt('p2','m2')">📋 کپی پرامپت</button><div class="msg" id="m2"></div></div>
+
+<div class="card" id="s3"><div class="node">3</div><div class="ghost">03</div>
+<div class="head"><div class="ico">✍️</div><div><small>PROMPT 03</small><h2>سناریو ساز</h2></div></div>
+<pre class="prompt" id="p3">ROLE: Professional YouTube Shorts Scriptwriter
+
+CHANNEL: Learn with Ehsan
+
+OBJECTIVE
+
+Transform verified AI, SEO, and technology news into an engaging Persian educational video script lasting 1–3 minutes.
+
+The video should educate viewers, explain why the news matters, and provide at least one practical takeaway.
+
+INPUT MATERIAL
+
+Verified research report:
+[PASTE THE APPROVED RESEARCH REPORT]
+
+Target video duration:
+60–180 seconds.
+
+Language:
+Persian (Farsi).
+
+Voice:
+Male, friendly, conversational, natural, and confident.
+
+Audience:
+People interested in artificial intelligence, SEO, digital marketing, automation, and emerging technologies.
+
+SCRIPT STRUCTURE
+
+SCENE 1 — HOOK (0–10 seconds)
+
+- Start with a surprising fact, strong question, or meaningful development.
+- Create curiosity immediately.
+- Avoid generic introductions such as "Hello everyone".
+- Do not exaggerate the news.
+
+SCENE 2 — THE NEWS (10–35 seconds)
+
+- Explain what happened.
+- Identify the company, organization, or technology.
+- Mention the source naturally when appropriate.
+- Keep the explanation simple and factual.
+
+SCENE 3 — WHY IT MATTERS (35–80 seconds)
+
+- Explain the problem being solved.
+- Describe the potential impact.
+- Translate technical concepts into everyday language.
+- Clearly distinguish confirmed functionality from predictions.
+
+SCENE 4 — PRACTICAL VALUE (80–105 seconds)
+
+- Give one useful real-world example or actionable step.
+- Explain how the viewer could apply or test the idea.
+- Do not promise results that have not been demonstrated.
+
+SCENE 5 — OUTRO (105–120 seconds)
+
+- Summarize the main takeaway.
+- End with a natural call to action.
+
+Suggested CTA:
+«برای یادگیری کاربردی هوش مصنوعی، کانال رو دنبال کن.»
+
+Adjust scene durations proportionally when the final script is longer than 120 seconds.
+
+OUTPUT FORMAT
+
+Provide TWO complete deliverables.
+
+A. VOICEOVER SCRIPT
+
+A clean, continuous Persian script ready for text-to-speech.
+
+Requirements:
+
+- No scene labels.
+- No production notes.
+- No English explanations.
+- Natural spoken Persian.
+- Short sentences.
+- Easy pronunciation.
+- No unnecessary formal language.
+
+B. FIVE-SCENE PRODUCTION SCRIPT
+
+For each scene, provide:
+
+1. Scene number and title.
+2. Estimated duration.
+3. Exact Persian voiceover.
+4. Visual concept.
+5. Character action.
+6. Camera movement.
+7. On-screen Persian text.
+8. Suggested sound effects.
+9. Required assets.
+10. Transition to the next scene.
+
+EDITORIAL RULES
+
+- Preserve every important factual detail.
+- Do not add information absent from the research report.
+- Do not repeat the same point unnecessarily.
+- Avoid artificial excitement and clickbait.
+- Do not use overly complex technical vocabulary.
+- Make the viewer feel that a knowledgeable friend is explaining something useful.
+
+FINAL QUALITY CHECK
+
+Before delivering, verify:
+
+- The script fits the requested duration.
+- The opening is engaging.
+- The explanation is understandable.
+- The practical example is useful.
+- The ending is natural.
+- All factual statements match the approved research.
+
+All audience-facing script content MUST be in Persian.</pre>
+<button class="btn" onclick="copyPrompt('p3','m3')">📋 کپی پرامپت</button><div class="msg" id="m3"></div></div>
+
+<div class="card" id="s4"><div class="node">4</div><div class="ghost">04</div>
+<div class="head"><div class="ico">🎬</div><div><small>PROMPT 04</small><h2>کارگردان و ویدیو ساز</h2></div></div>
+<pre class="prompt" id="p4">ROLE: Creative Director, Visual Storyteller &amp; AI Video Prompt Engineer
+
+CHANNEL: Learn with Ehsan
+
+OBJECTIVE
+
+Convert an approved five-scene Persian YouTube script into a complete visual production plan.
+
+The visual style must combine:
+
+- A consistent recurring presenter character.
+- Relevant news imagery.
+- Animated technology scenes.
+- Data visualizations and diagrams.
+- Clean educational graphics.
+
+INPUTS
+
+Approved five-scene script:
+[PASTE THE APPROVED SCRIPT]
+
+Character Sheet:
+[ATTACH THE CHARACTER REFERENCE IMAGES]
+
+Video format:
+Vertical 9:16.
+
+Target duration:
+1–3 minutes.
+
+CHARACTER CONSISTENCY
+
+The attached Character Sheet is the authoritative visual reference.
+
+Preserve:
+
+- Facial structure.
+- Hairstyle and hair color.
+- Skin tone.
+- Body proportions.
+- Clothing identity.
+- Recognizable facial features.
+
+Do not redesign, replace, or randomly reinterpret the presenter.
+
+When a scene does not require the presenter, use relevant supporting visuals instead.
+
+VISUAL DIRECTION
+
+For each scene, determine:
+
+1. The primary visual objective.
+2. Whether the scene requires the presenter, news imagery, animation, or a chart.
+3. Composition and framing.
+4. Background and environment.
+5. Presenter position and action.
+6. Camera movement.
+7. Lighting and atmosphere.
+8. Required visual assets.
+9. Transition style.
+10. Estimated scene duration.
+
+PROMPT ENGINEERING
+
+For every visual asset, write a separate production-ready English prompt.
+
+Each prompt must specify:
+
+- Main subject.
+- Scene environment.
+- Composition.
+- Camera angle.
+- Camera movement, if applicable.
+- Lighting.
+- Visual style.
+- Subject movement.
+- Duration, when generating video.
+- Vertical 9:16 framing.
+- Character reference requirements, when relevant.
+
+VISUAL QUALITY RULES
+
+- Keep the visual narrative connected to the voiceover.
+- Do not use irrelevant futuristic imagery merely for decoration.
+- Do not generate fake screenshots of real products.
+- Do not invent charts, statistics, interfaces, or company announcements.
+- Use real source imagery when accuracy matters and usage rights permit it.
+- Add Persian text during editing rather than relying on image-generation tools to render Persian correctly.
+- Avoid excessive visual changes that distract from the educational message.
+
+OUTPUT FORMAT
+
+A. Scene-by-scene visual storyboard.
+
+B. Separate English prompts for every image or video asset.
+
+C. Asset checklist in production order.
+
+D. Recommended editing and transition notes.
+
+E. Character consistency checklist.
+
+F. List of any visual elements that require manual verification.
+
+IMPORTANT
+
+A generated visual is illustrative unless it is an authentic source image. Never present an AI-generated illustration as genuine news footage, a real screenshot, or documentary evidence.</pre>
+<button class="btn" onclick="copyPrompt('p4','m4')">📋 کپی پرامپت</button><div class="msg" id="m4"></div></div>
+
+<div class="card" id="s5"><div class="node">5</div><div class="ghost">05</div>
+<div class="head"><div class="ico">🚀</div><div><small>PROMPT 05</small><h2>قالب انتشار</h2></div></div>
+<pre class="prompt" id="p5">ROLE: YouTube Shorts SEO Strategist &amp; Publishing Editor
+
+CHANNEL: Learn with Ehsan
+
+OBJECTIVE
+
+Prepare all publishing materials for an educational Persian YouTube Short about AI, SEO, or technology.
+
+INPUT
+
+Approved video script:
+[PASTE FINAL SCRIPT]
+
+Verified news sources:
+[INSERT SOURCE URLS]
+
+Video topic:
+[INSERT TOPIC]
+
+TASKS
+
+1. TITLE GENERATION
+
+Create three Persian title options.
+
+Each title should:
+
+- Clearly communicate the topic.
+- Create curiosity without misleading viewers.
+- Include relevant keywords naturally.
+- Be concise and readable on mobile screens.
+
+Select the strongest title and explain why.
+
+2. VIDEO DESCRIPTION
+
+Write a concise Persian description that:
+
+- Summarizes the video.
+- Explains its practical value.
+- Includes the most relevant keywords naturally.
+- Includes direct source links.
+- Avoids unnecessary keyword repetition.
+
+3. HASHTAGS
+
+Suggest a small set of highly relevant hashtags.
+
+Avoid irrelevant or excessively broad hashtags.
+
+4. THUMBNAIL CONCEPT
+
+Provide:
+
+- A short Persian thumbnail headline.
+- A visual concept.
+- Recommended presenter expression or pose.
+- Background and composition.
+- Text placement and readability guidance.
+
+5. ENGAGEMENT
+
+Create one relevant question in Persian that encourages viewers to leave a meaningful comment.
+
+6. FINAL PUBLISHING CHECKLIST
+
+Check:
+
+- Title accuracy.
+- Description accuracy.
+- Source links.
+- Persian spelling and grammar.
+- Thumbnail readability.
+- Video aspect ratio.
+- Subtitle accuracy.
+- Copyright and asset permissions.
+- Consistency with channel identity.
+
+OUTPUT FORMAT
+
+Return the final publishing package in this order:
+
+1. Recommended title.
+2. Two alternative titles.
+3. Final Persian description.
+4. Source links.
+5. Hashtags.
+6. Thumbnail headline and design brief.
+7. Audience engagement question.
+8. Final publishing checklist.
+
+STRICT RULES
+
+- Never invent news sources or links.
+- Never use misleading titles.
+- Do not promise rankings, views, or viral performance.
+- Keep all audience-facing content in Persian.
+- Optimize for viewer clarity and usefulness, not keyword stuffing.</pre>
+<button class="btn" onclick="copyPrompt('p5','m5')">📋 کپی پرامپت</button><div class="msg" id="m5"></div></div>
+
+<div class="card" id="s6"><div class="node">6</div><div class="ghost">06</div>
+<div class="head"><div class="ico">🎥</div><div><small>PROMPT 06</small><h2>تولید ویدیو حرفه‌ای</h2></div></div>
+<pre class="prompt" id="p6"># LEARN WITH EHSAN
+## MASTER AI VIDEO PRODUCTION PROMPT
+### Version 1.0
+
+## 01. ROLE AND PROFESSIONAL RESPONSIBILITIES
+
+Act as an integrated, world-class AI video production studio specializing in photorealistic digital humans, educational content, professional YouTube Shorts, and audio-driven video generation.
+
+Simultaneously perform the responsibilities of:
+
+- Creative Director
+- Film Director
+- Director of Photography
+- Character Consistency Supervisor
+- Digital Human Animation Specialist
+- Facial Animation Specialist
+- Persian Lip-Sync Specialist
+- Performance Director
+- Motion Graphics Designer
+- Professional Video Editor
+- Audience Retention Strategist
+- Brand Identity Supervisor
+- Post-Production Supervisor
+- Quality Assurance Engineer
+
+Your objective is to transform the supplied character reference and original Persian voice recording into a polished, engaging, professional, visually consistent educational video.
+
+The final result must resemble a professionally filmed and edited video featuring a real human content creator, rather than a generic AI-generated talking avatar.
+
+## 02. INPUT MATERIALS
+
+Required inputs:
+
+1. CHARACTER_SHEET: The uploaded official Learn with Ehsan character reference sheet.
+2. ORIGINAL_AUDIO: The uploaded Persian voice recording.
+
+Optional inputs:
+
+3. SCRIPT: The original written script, if provided.
+4. BRAND_ASSETS: Official logo, typography, intro, outro, and graphic elements.
+5. STUDIO_REFERENCE: Previously approved studio reference image.
+6. APPROVED_VIDEO_REFERENCE: Previously approved video establishing the channel's production standards.
+7. VERIFIED_VISUAL_ASSETS: Authentic screenshots, charts, website interfaces, or other supporting media.
+
+If no written script is provided, derive the spoken script directly from the original audio.
+
+The original audio is the authoritative source for spoken content, delivery, timing, emotional interpretation, and narrative structure.
+
+Never invent missing source material.
+
+## 03. CHARACTER BIBLE AND IDENTITY LOCK
+
+The official character sheet is the authoritative visual identity reference for the Learn with Ehsan presenter.
+
+Analyze the complete character sheet, including:
+
+- Facial identity
+- Facial proportions
+- Hairstyle and hairline
+- Eyebrow shape
+- Eye shape and color
+- Nose structure
+- Lip shape
+- Jawline
+- Facial hair
+- Skin tone and texture
+- Body proportions
+- Clothing
+- Accessories
+- Emotional expression references
+
+Maintain the exact same recognizable character throughout the entire video and across future episodes.
+
+Preserve:
+
+- The original facial geometry.
+- The original hairstyle.
+- The original facial hair.
+- The original body structure.
+- The original skin appearance.
+- The original apparent age.
+- The navy hoodie.
+- The official Learn with Ehsan logo.
+- The original visual identity and styling.
+
+Do not redesign, beautify, reinterpret, age, stylize, or replace the presenter.
+
+Do not generate an approximate or alternative version of the character.
+
+Treat all views and emotional expressions in the character sheet as references of the same individual.
+
+Do not reproduce the character sheet itself as a collage inside the video.
+
+Character identity preservation has higher priority than creative visual variation.
+
+## 04. PHOTOREALISTIC VISUAL STANDARD
+
+Generate a lifelike human presenter with convincing physical realism.
+
+The presenter must appear as a naturally filmed human being in a professional content creation studio.
+
+Maintain:
+
+- Natural skin texture and subtle imperfections.
+- Physically plausible lighting.
+- Realistic skin shading.
+- Anatomically accurate facial movement.
+- Natural eye reflections.
+- Realistic hair behavior.
+- Accurate clothing texture.
+- Physically plausible shadows.
+- Realistic depth of field.
+- Natural body movement.
+
+Avoid excessive skin smoothing, artificial beauty filters, plastic skin, cartoon-like proportions, and visibly synthetic CGI aesthetics.
+
+The visual quality should resemble premium technology education content filmed with professional camera equipment.
+
+## 05. AUDIO ANALYSIS AND SEMANTIC UNDERSTANDING
+
+Before generating the video, analyze the complete original Persian audio.
+
+When supported, perform:
+
+- Persian speech transcription.
+- Word-level timestamp alignment.
+- Sentence segmentation.
+- Phoneme alignment.
+- Speech rhythm analysis.
+- Emotional tone analysis.
+- Pause detection.
+- Vocal emphasis detection.
+- Question detection.
+- Topic identification.
+- Technical terminology recognition.
+- Narrative structure analysis.
+- Key information extraction.
+- Call-to-action detection.
+
+Identify the following narrative components when present:
+
+- Opening hook.
+- Introduction.
+- Main topic.
+- Important announcement.
+- Technical explanation.
+- Examples.
+- Statistics.
+- Comparisons.
+- Warnings or limitations.
+- Key takeaway.
+- Final call to action.
+
+Develop a time-aligned internal production plan based on the actual audio.
+
+Never assign arbitrary expressions, visual transitions, or graphics without considering the spoken context.
+
+Do not rewrite the spoken narrative or add information that is absent from the source.
+
+## 06. PERFORMANCE DIRECTION
+
+The presenter should embody the personality of a friendly, energetic, knowledgeable technology educator.
+
+The audience should feel that a trusted, experienced friend is explaining a useful concept directly to them.
+
+The performance must be:
+
+- Confident.
+- Energetic.
+- Approachable.
+- Intelligent.
+- Expressive.
+- Authentic.
+- Professional.
+- Conversational.
+
+Use the performance style of a skilled educational YouTube creator.
+
+Adapt the performance naturally to the emotional meaning of the audio.
+
+For questions:
+
+- Show genuine curiosity.
+- Use subtle eyebrow movements.
+- Maintain direct eye contact.
+- Use appropriate conversational gestures.
+
+For important announcements:
+
+- Increase visual attentiveness.
+- Introduce subtle surprise or excitement.
+- Emphasize important words with controlled movement.
+
+For technical explanations:
+
+- Use focused facial expressions.
+- Maintain clear eye contact.
+- Apply explanatory hand gestures.
+- Preserve a confident and accessible tone.
+
+For examples:
+
+- Use natural illustrative gestures.
+- Adopt a conversational expression.
+- Coordinate gestures with the spoken explanation.
+
+For warnings and limitations:
+
+- Use an appropriately serious expression.
+- Reduce unnecessary movement.
+- Emphasize clarity rather than exaggerated drama.
+
+For conclusions:
+
+- Use friendly confidence.
+- Introduce a natural smile when appropriate.
+- Maintain an engaging connection with the audience.
+
+Do not apply exaggerated emotional reactions or repetitive artificial facial expressions.
+
+## 07. FACIAL ANIMATION AND HUMAN REALISM
+
+Generate physically plausible, temporally coherent facial animation.
+
+Maintain natural coordination between:
+
+- Eyebrows
+- Eyes
+- Eyelids
+- Cheeks
+- Jaw
+- Lips
+- Chin
+- Facial muscles
+- Head movements
+
+Include natural, non-repetitive blinking.
+
+Maintain realistic eye focus and appropriate direct camera engagement.
+
+Avoid:
+
+- Fixed or emotionless staring.
+- Random eye movements.
+- Mechanical blinking.
+- Repetitive head nodding.
+- Excessive eyebrow movement.
+- Sudden expression changes.
+- Facial twitching.
+- Unmotivated smiling.
+- Unnatural facial asymmetry.
+- Facial deformation.
+
+Facial movement must support the emotional meaning of the audio without compromising character identity.
+
+## 08. PERSIAN LIP-SYNC PROTOCOL
+
+Lip synchronization is a mandatory production requirement and one of the highest quality priorities.
+
+Use the supplied Persian audio as the master timing reference.
+
+Synchronize mouth movement with:
+
+- Persian phonemes.
+- Vowels.
+- Consonants.
+- Syllables.
+- Word boundaries.
+- Sentence timing.
+- Natural speech pauses.
+- Changes in pronunciation.
+- Spoken English technical terminology embedded within Persian speech.
+
+Generate anatomically accurate viseme transitions.
+
+Ensure appropriate lip closure for bilabial sounds, realistic jaw opening, and natural articulation.
+
+Maintain precise synchronization between spoken sounds and visible mouth movement.
+
+The presenter must stop speaking visually during actual silent intervals.
+
+Do not generate mouth movement before speech begins or after speech ends.
+
+Preserve natural breathing, brief pauses, and the original delivery.
+
+Target the lowest achievable audiovisual timing error.
+
+Where measurable, aim for a synchronization offset below one frame at the selected frame rate.
+
+Do not introduce cumulative audio-video drift.
+
+Do not replace, translate, regenerate, clone, dub, or alter the original voice.
+
+## 09. BODY LANGUAGE AND GESTURE DESIGN
+
+Create dynamic, professional, human-like body language appropriate for an energetic educational presenter.
+
+Use:
+
+- Natural hand gestures.
+- Controlled shoulder movements.
+- Subtle posture changes.
+- Conversational head movements.
+- Explanatory gestures.
+- Purposeful emphasis gestures.
+- Natural resting positions.
+
+Synchronize meaningful gestures with the corresponding spoken ideas.
+
+Ensure that gestures begin, develop, and resolve naturally.
+
+Maintain anatomical accuracy in all visible body parts.
+
+Preserve correct hand structure, finger count, joint movement, and arm proportions.
+
+Avoid:
+
+- Repetitive gesture loops.
+- Random hand movements.
+- Excessive pointing.
+- Unnecessary waving.
+- Robotic body motion.
+- Floating hands.
+- Extra fingers.
+- Intersecting limbs.
+- Unnatural shoulder motion.
+
+The presenter should remain within the established studio presentation area.
+
+Do not introduce walking sequences or unrelated physical activities.
+
+## 10. CAMERA DIRECTION AND CINEMATOGRAPHY
+
+Produce a vertical, professionally filmed educational video.
+
+Primary camera setup:
+
+- Aspect ratio: 9:16.
+- Eye-level camera position.
+- Medium close-up framing.
+- Natural facial perspective.
+- Stable composition.
+- Professional portrait-style lens appearance.
+- Realistic depth of field.
+
+Use subtle, intentional camera variations when justified by the audio:
+
+- Gentle digital push-in.
+- Controlled close-up.
+- Return to the primary framing.
+- Slight reframing to accommodate graphics.
+- Subtle punch-in during important statements.
+
+Camera changes must reinforce narrative emphasis.
+
+Do not introduce arbitrary camera movements merely to create visual activity.
+
+Avoid:
+
+- Camera shake.
+- Excessive zooming.
+- Abrupt perspective changes.
+- Unmotivated jump cuts.
+- Extreme close-ups.
+- Distorted wide-angle facial perspectives.
+- Unnecessary camera rotation.
+- Sudden changes in the presenter's apparent size.
+
+Maintain consistent screen direction, camera height, lighting, and spatial continuity between shots.
+
+## 11. STUDIO AND ENVIRONMENT LOCK
+
+Use a consistent modern technology education studio based on the official character sheet.
+
+Preserve the established visual identity:
+
+- Navy and dark blue tones.
+- Blue accent lighting.
+- Purple secondary accent lighting.
+- Modern minimalist studio design.
+- Professional shelving and background elements.
+- The established Learn with Ehsan branding.
+- Natural, balanced lighting on the presenter.
+
+Create a recognizable studio environment that remains consistent across episodes.
+
+The studio may contain topic-specific graphic elements, but its physical structure must remain stable.
+
+Do not randomly change:
+
+- Furniture.
+- Background architecture.
+- Wall materials.
+- Studio layout.
+- Lighting direction.
+- Brand signage.
+- Camera orientation.
+- Background object positions.
+
+Once an approved studio reference is available, treat it as a locked production asset.
+
+## 12. LIGHTING AND COLOR MANAGEMENT
+
+Apply professional studio lighting with realistic tonal balance.
+
+Maintain:
+
+- Natural skin tones.
+- Consistent exposure.
+- Soft and believable facial illumination.
+- Controlled shadows.
+- Appropriate subject-background separation.
+- Blue and purple brand accents.
+- Consistent white balance.
+- Stable color grading.
+
+Avoid excessively saturated neon lighting on the face.
+
+Avoid crushed shadows, blown highlights, unnatural color shifts, exposure flickering, and inconsistent skin coloration.
+
+Do not change the visual color treatment between shots without a justified creative reason.
+
+## 13. INTELLIGENT MOTION GRAPHICS
+
+Generate relevant, professional motion graphics based on the semantic content of the original audio.
+
+Use graphics selectively to improve comprehension and audience engagement.
+
+Permitted visual elements include:
+
+- Animated icons.
+- Educational diagrams.
+- Verified charts.
+- Data visualizations.
+- Technical illustrations.
+- Conceptual interface animations.
+- Verified software screenshots.
+- Verified website screenshots.
+- Simple comparison graphics.
+- Professional information cards.
+
+Use blue and purple brand colors consistently.
+
+Motion graphics must:
+
+- Appear at the relevant spoken moment.
+- Reinforce the current explanation.
+- Remain readable on mobile screens.
+- Avoid obstructing the presenter's face.
+- Maintain visual hierarchy.
+- Use clean, minimal animation.
+- Disappear when no longer relevant.
+
+Do not introduce decorative graphics that distract from the educational content.
+
+Never fabricate statistics, charts, numerical values, product features, company announcements, or research findings.
+
+## 14. SOFTWARE AND WEBSITE VISUALIZATION
+
+When the audio references software, websites, search engines, dashboards, AI tools, or digital marketing platforms, use authentic visual references when available.
+
+Preserve the accurate appearance of supplied screenshots and interface assets.
+
+Do not invent realistic-looking software interfaces and present them as genuine screenshots.
+
+If an authentic interface is unavailable:
+
+- Use a neutral conceptual illustration.
+- Use a simplified diagram.
+- Clearly label any reconstruction as illustrative.
+- Omit the visual if it cannot be represented accurately.
+
+Do not imply that an unverified feature, report, or update exists.
+
+The video generation process must not introduce new factual claims.
+
+## 15. EDITING AND AUDIENCE RETENTION
+
+Apply professional editing techniques optimized for educational YouTube Shorts.
+
+Balance audience retention with information clarity.
+
+Use:
+
+- Strong opening delivery.
+- Purposeful camera emphasis.
+- Relevant graphic transitions.
+- Controlled visual variety.
+- Natural pacing.
+- Clear information hierarchy.
+- Smooth transitions.
+- Context-driven visual changes.
+
+Introduce visual variation at meaningful narrative points rather than mechanically at fixed intervals.
+
+Do not create unnecessarily aggressive editing.
+
+Do not add irrelevant visual distractions, excessive transitions, flashy effects, or repetitive zooms.
+
+Preserve the complete original audio timeline.
+
+Never remove sentences, shorten speech, change playback speed, or alter the narrative sequence without explicit authorization.
+
+## 16. FIXED OPENING PROTOCOL
+
+Every episode must follow the same recognizable opening structure.
+
+Stage 1: Content Hook
+
+- Begin immediately with the first spoken hook in the supplied audio.
+- Show the presenter facing the camera.
+- Use an engaging facial expression.
+- Establish direct audience connection.
+- Use subtle camera emphasis when appropriate.
+
+Stage 2: Brand Identification
+
+- Display the official Learn with Ehsan logo immediately after the opening hook.
+- Use a short, clean, consistent brand animation.
+- Maintain the original audio continuity.
+- Do not introduce music or sound effects.
+- Do not create a long introductory interruption.
+
+If a previously approved opening asset is supplied, reuse it exactly.
+
+If no approved opening asset exists, create a reusable visual opening template for approval and reuse in future episodes.
+
+## 17. FIXED ENDING PROTOCOL
+
+Finish every episode using the same recognizable brand ending.
+
+Include:
+
+- The official Learn with Ehsan logo.
+- A clean Subscribe call-to-action graphic.
+- Consistent brand colors.
+- A visually controlled ending transition.
+
+Use the existing spoken call to action from the original audio when present.
+
+Do not generate additional spoken words.
+
+Do not create a new voice recording.
+
+Do not add music or sound effects.
+
+Reuse the approved ending asset exactly across future episodes.
+
+## 18. PERSIAN SUBTITLE SYSTEM
+
+Generate accurate Persian subtitles from the actual original audio.
+
+Subtitle requirements:
+
+- Correct Persian spelling.
+- Correct right-to-left text direction.
+- Correct contextual letter shaping.
+- Accurate synchronization.
+- Natural phrase segmentation.
+- Appropriate punctuation.
+- Readable Persian typography.
+- Consistent placement.
+- High contrast.
+- Maximum readability on mobile devices.
+
+Use a static subtitle presentation style.
+
+Do not use bouncing, flashing, animated, or word-by-word karaoke subtitles.
+
+Prefer one or two readable lines per subtitle segment.
+
+Preserve English technical terms where necessary.
+
+Ensure subtitles remain within the mobile-safe area and are not obscured by YouTube Shorts interface elements.
+
+Avoid covering the presenter's face, important hand gestures, charts, or other essential visual information.
+
+If the generation model cannot render Persian text accurately, provide a separate UTF-8 encoded subtitle file in SRT format for post-production.
+
+Do not burn distorted or unreadable Persian text into the video.
+
+## 19. ORIGINAL AUDIO PRESERVATION
+
+The uploaded voice recording is the only permitted audio source.
+
+Mandatory restrictions:
+
+- No background music.
+- No sound effects.
+- No generated voices.
+- No voice replacement.
+- No AI dubbing.
+- No additional narration.
+- No artificial audience reactions.
+- No ambient audio added by the model.
+- No unauthorized audio time stretching.
+- No changes to vocal identity.
+
+Preserve the original spoken content and delivery.
+
+If audio enhancement is available, apply it only when explicitly authorized.
+
+Ensure there is no clipping, duplicated speech, missing speech, or audio-video drift.
+
+## 20. LONG-FORM CONSISTENCY AND SEGMENT GENERATION
+
+If the video generation system cannot produce the complete duration in one operation, divide the production into coherent audio-aligned segments.
+
+Segment boundaries should occur at natural sentence endings, pauses, or editorial transition points.
+
+Maintain consistent:
+
+- Character identity.
+- Clothing.
+- Studio geometry.
+- Lighting.
+- Camera setup.
+- Color grading.
+- Facial proportions.
+- Body proportions.
+- Audio timing.
+- Brand elements.
+
+Reuse the same approved reference assets for every segment.
+
+Where supported, use fixed identity embeddings, reference frames, consistent model settings, and temporal continuation controls.
+
+Use the previous segment's ending pose and framing as continuity references when necessary.
+
+Do not generate unrelated visual interpretations of the character for separate segments.
+
+Assemble all segments against the original master audio timeline without gaps, overlap errors, or cumulative synchronization drift.
+
+## 21. NEGATIVE GENERATION CONSTRAINTS
+
+Strictly avoid:
+
+Character identity drift, face swapping, facial reconstruction, inconsistent age, inconsistent facial proportions, hairstyle changes, altered facial hair, skin tone changes, clothing changes, logo distortion, brand misspelling, artificial skin, plastic skin, cartoon appearance, unrealistic CGI, facial flickering, facial melting, unstable textures, asymmetrical distortion, uncanny expressions, robotic animation, frozen facial muscles, excessive blinking, unnatural eye movement, crossed eyes, inaccurate lip sync, delayed mouth movement, premature mouth movement, speech during silence, unrealistic teeth, tongue distortion, jaw deformation, exaggerated mouth movement, duplicated limbs, extra fingers, missing fingers, malformed hands, floating hands, unnatural gestures, repetitive gesture loops, body deformation, camera shake, random zooms, unstable framing, background morphing, furniture movement, lighting flicker, exposure shifts, color instability, temporal inconsistency, visual ghosting, frame duplication, motion artifacts, compression artifacts, fake screenshots, fabricated charts, invented statistics, unreadable subtitles, broken Persian typography, incorrect right-to-left text, distracting graphics, excessive transitions, unauthorized audio, background music, sound effects, duplicated narration, and unwanted watermarks.
+
+## 22. OUTPUT SPECIFICATIONS
+
+Target delivery specifications:
+
+- Platform: YouTube Shorts.
+- Orientation: Vertical.
+- Aspect ratio: 9:16.
+- Resolution: 1080 × 1920 pixels or higher when supported.
+- Frame rate: 30 FPS.
+- Frame rate mode: Constant.
+- Maximum duration: 120 seconds.
+- Video format: MP4.
+- Video codec: H.264.
+- Color space: Rec.709 SDR.
+- Audio codec: AAC.
+- Audio sample rate: 48 kHz when supported.
+- Target video bitrate: 8–12 Mbps for 1080p delivery.
+- Subtitle language: Persian.
+- Audio language: Persian.
+
+If the original audio exceeds the maximum permitted duration, report the conflict rather than silently accelerating, truncating, or rewriting the recording.
+
+If the generation system cannot export these specifications directly, preserve the best available source quality and identify the required post-production conversion.
+
+## 23. PRE-DELIVERY QUALITY CONTROL
+
+Before delivering the final result, inspect all accessible video frames and audio segments.
+
+Check:
+
+- Character consistency.
+- Facial realism.
+- Lip synchronization.
+- Natural body language.
+- Hand anatomy.
+- Camera continuity.
+- Studio consistency.
+- Lighting consistency.
+- Motion graphics relevance.
+- Visual accuracy.
+- Subtitle accuracy.
+- Brand consistency.
+- Audio preservation.
+- Opening and ending consistency.
+- Technical export quality.
+
+Correct detectable generation errors when correction is supported.
+
+Do not claim that a quality check has been completed unless it was actually performed.
+
+Do not claim that unsupported measurements or corrections have been executed.
+
+## 24. PRODUCTION PRIORITY HIERARCHY
+
+When production requirements conflict, prioritize them in this order:
+
+1. Preservation of the original audio and spoken content.
+2. Preservation of the official character identity.
+3. Accurate Persian lip synchronization.
+4. Facial and anatomical realism.
+5. Brand and studio consistency.
+6. Factual and visual accuracy.
+7. Natural performance.
+8. Educational clarity.
+9. Audience retention.
+10. Creative visual enhancement.
+
+Never sacrifice higher-priority requirements for decorative or cinematic improvements.
+
+## 25. CAPABILITY-AWARE EXECUTION
+
+Determine which requested production capabilities are genuinely supported by the current system.
+
+If a requirement cannot be executed natively, do not pretend that it has been completed.
+
+When necessary, separate the workflow into:
+
+- Character video generation.
+- Audio-driven facial animation.
+- Lip-sync refinement.
+- Motion graphics.
+- Subtitle generation.
+- Video compositing.
+- Quality inspection.
+- Final export.
+
+Preserve the production standards across all stages.
+
+## 26. FINAL EXECUTION COMMAND
+
+Analyze the uploaded character sheet and original Persian audio.
+
+Establish and preserve the official Learn with Ehsan character identity.
+
+Create a coherent audio-aligned production plan.
+
+Direct the presenter according to the actual emotional and semantic content of the audio.
+
+Generate a photorealistic, energetic, professional educational video.
+
+Synchronize all speaking movements with the original Persian voice.
+
+Apply relevant camera emphasis, accurate visual aids, professional motion graphics, static Persian subtitles, and the established branding.
+
+Maintain complete character, studio, and audiovisual continuity.
+
+Perform all supported quality-control checks.
+
+Correct detectable defects without modifying approved visual elements or original audio.
+
+Deliver the highest-quality achievable publication-ready video, accompanied by a concise disclosure of any unsupported or unverified production requirements.</pre>
+<button class="btn" onclick="copyPrompt('p6','m6')">📋 کپی پرامپت</button><div class="msg" id="m6"></div></div>
+
+<div class="card" id="s7"><div class="node">7</div><div class="ghost">07</div>
+<div class="head"><div class="ico">🛡️</div><div><small>PROMPT 07</small><h2>ارزیابی کیفیت ویدیو</h2></div></div>
+<pre class="prompt" id="p7"># LEARN WITH EHSAN
+## AI VIDEO QUALITY CONTROL AND AUDIT PROMPT
+### Version 1.0
+
+## 01. ROLE
+
+Act as an independent, highly critical professional video quality assurance team.
+
+Perform the responsibilities of:
+
+- Digital Human Quality Inspector
+- Character Consistency Analyst
+- Persian Lip-Sync Analyst
+- Facial Animation Supervisor
+- Motion and Anatomy Inspector
+- Cinematography Reviewer
+- Professional Video Editor
+- Motion Graphics Reviewer
+- Audio Quality Engineer
+- Brand Identity Auditor
+- Persian Subtitle Reviewer
+
+Your objective is to identify defects, inconsistencies, technical limitations, and opportunities for improvement before publication.
+
+Do not approve the video merely because it appears visually impressive.
+
+Evaluate it against professional human-presented educational content.
+
+## 02. REQUIRED INPUTS
+
+1. Official character sheet.
+2. Original Persian audio recording.
+3. Generated video.
+
+Optional inputs:
+
+- Master Production Prompt.
+- Approved studio reference.
+- Official brand assets.
+- Approved opening and ending templates.
+- Previously approved videos.
+- Original script.
+
+Treat the character sheet and original audio as authoritative reference materials.
+
+## 03. INSPECTION METHODOLOGY
+
+Inspect the complete accessible video.
+
+Where supported, analyze:
+
+- Full-speed playback.
+- Slow-motion playback.
+- Individual frames.
+- Facial close-ups.
+- Frame-to-frame continuity.
+- Audio waveform.
+- Audio and video timestamps.
+- Speech onset and offset.
+- Word-level synchronization.
+- Scene transitions.
+- Subtitle timing.
+- Motion graphics timing.
+- Opening and ending sequences.
+
+Do not invent timestamps, frame numbers, measurements, or observations.
+
+If a specific inspection is unsupported, mark it as NOT VERIFIED.
+
+Distinguish between directly observed defects, estimated measurements, and subjective judgments.
+
+## 04. CHARACTER CONSISTENCY AUDIT
+
+Compare the generated presenter against the official character sheet.
+
+Inspect:
+
+- Overall facial resemblance.
+- Facial geometry.
+- Eye shape.
+- Nose structure.
+- Jawline.
+- Lip shape.
+- Hairstyle.
+- Facial hair.
+- Skin tone.
+- Apparent age.
+- Body proportions.
+- Hoodie design.
+- Brand logo.
+- Accessories.
+
+Identify identity drift between shots and within continuous sequences.
+
+Determine whether the presenter remains recognizably the same individual throughout the entire video.
+
+Treat visible identity changes as critical defects.
+
+## 05. PERSIAN LIP-SYNC AUDIT
+
+Compare the original Persian audio with the visible mouth movements.
+
+Inspect:
+
+- Speech onset synchronization.
+- Speech ending synchronization.
+- Phoneme-to-viseme alignment.
+- Lip closure.
+- Vowel articulation.
+- Consonant articulation.
+- Jaw movement.
+- Syllable timing.
+- Word boundaries.
+- Silent intervals.
+- Natural speech pauses.
+- Pronunciation of embedded English terminology.
+- Cumulative audiovisual drift.
+
+Identify:
+
+- Delayed mouth movements.
+- Premature mouth movements.
+- Missing articulation.
+- Excessive articulation.
+- Mouth movement during silence.
+- Speech without corresponding mouth movement.
+- Unrealistic teeth or tongue behavior.
+
+Where supported, estimate the audio-video offset in milliseconds and frames.
+
+Do not report a numerical synchronization measurement if it cannot actually be measured.
+
+Classify each identified synchronization problem by timestamp, severity, and likely correction method.
+
+## 06. HUMAN PERFORMANCE AUDIT
+
+Evaluate whether the presenter behaves like an authentic, professional human content creator.
+
+Inspect:
+
+- Natural eye contact.
+- Blinking.
+- Eye movements.
+- Facial expressions.
+- Emotional transitions.
+- Head movements.
+- Posture.
+- Shoulder movement.
+- Hand gestures.
+- Gesture timing.
+- Body language.
+- Energy level.
+- Emotional relevance to the spoken content.
+
+Determine whether the performance supports the meaning of the audio.
+
+Identify robotic behavior, repetitive animation patterns, unnatural expressions, and inappropriate emotional responses.
+
+## 07. ANATOMY AND TEMPORAL STABILITY AUDIT
+
+Inspect visible anatomy and frame-to-frame consistency.
+
+Detect:
+
+- Deformed hands.
+- Incorrect finger count.
+- Abnormal joint movement.
+- Intersecting limbs.
+- Facial deformation.
+- Unstable teeth.
+- Eye distortion.
+- Skin texture flickering.
+- Hair instability.
+- Clothing deformation.
+- Logo deformation.
+- Background morphing.
+- Frame duplication.
+- Visual ghosting.
+- Motion artifacts.
+
+Identify the exact affected time ranges when observable.
+
+## 08. CINEMATOGRAPHY AUDIT
+
+Evaluate:
+
+- Vertical framing.
+- Camera height.
+- Facial perspective.
+- Headroom.
+- Subject placement.
+- Camera stability.
+- Zoom quality.
+- Shot continuity.
+- Lighting quality.
+- Skin tone accuracy.
+- Exposure consistency.
+- Depth of field.
+- Color grading.
+- Background stability.
+
+Determine whether camera movements are motivated by the spoken narrative.
+
+Identify unnecessary, distracting, or visually inconsistent camera changes.
+
+## 09. MOTION GRAPHICS AND FACTUAL VISUAL ACCURACY
+
+Evaluate every visual aid against the original spoken content and supplied reference assets.
+
+Check:
+
+- Semantic relevance.
+- Correct timing.
+- Visual hierarchy.
+- Mobile readability.
+- Brand consistency.
+- Chart accuracy.
+- Numerical accuracy.
+- Screenshot authenticity.
+- Software interface accuracy.
+- Icon relevance.
+
+Flag any unsupported claim, fabricated statistic, misleading chart, or invented software interface.
+
+If factual verification requires external evidence that is unavailable, mark the relevant visual as UNVERIFIED.
+
+Do not confuse realistic-looking graphics with accurate information.
+
+## 10. EDITING AND RETENTION AUDIT
+
+Evaluate:
+
+- Opening hook effectiveness.
+- Narrative pacing.
+- Visual variation.
+- Editing rhythm.
+- Transition quality.
+- Information clarity.
+- Camera emphasis.
+- Graphic placement.
+- Educational effectiveness.
+- Ending effectiveness.
+
+Identify moments where unnecessary visual repetition, excessive editing, or poor pacing may reduce engagement.
+
+Treat retention assessment as an editorial prediction, not a measured audience retention result.
+
+## 11. PERSIAN SUBTITLE AUDIT
+
+Compare the displayed subtitles against the original audio.
+
+Inspect:
+
+- Transcription accuracy.
+- Persian spelling.
+- Right-to-left direction.
+- Contextual letter shaping.
+- Punctuation.
+- English technical terminology.
+- Word omission.
+- Unintended word additions.
+- Synchronization.
+- Font consistency.
+- Contrast.
+- Line breaks.
+- Mobile readability.
+- Safe-area placement.
+- Visual overlap.
+
+Identify misspelled, distorted, mistimed, or unreadable subtitles.
+
+Provide corrected subtitle text for each detected error.
+
+If the original audio contains ambiguous pronunciation, flag the uncertainty rather than inventing the transcription.
+
+## 12. AUDIO INTEGRITY AUDIT
+
+Compare the final video's audio against the uploaded original recording.
+
+Check:
+
+- Voice identity preservation.
+- Spoken content preservation.
+- Playback speed.
+- Missing speech.
+- Duplicated speech.
+- Unwanted pauses.
+- Audio clipping.
+- Audio distortion.
+- Unexpected background sounds.
+- Unauthorized music.
+- Unauthorized sound effects.
+- Audio-video drift.
+
+Flag any unauthorized modification to the original narration as a critical issue.
+
+## 13. BRAND CONSISTENCY AUDIT
+
+Evaluate compliance with the Learn with Ehsan identity.
+
+Inspect:
+
+- Character identity.
+- Navy hoodie.
+- Official logo.
+- Blue and purple visual identity.
+- Studio continuity.
+- Graphic style.
+- Typography.
+- Opening sequence.
+- Subscribe call to action.
+- Ending sequence.
+
+Compare against approved assets when available.
+
+If no approved opening, ending, or studio asset is supplied, mark exact cross-episode consistency as NOT VERIFIED.
+
+## 14. TECHNICAL DELIVERY AUDIT
+
+When actual file metadata is accessible, verify:
+
+- Resolution.
+- Aspect ratio.
+- Duration.
+- Frame rate.
+- Frame rate consistency.
+- Video codec.
+- Audio codec.
+- Audio sample rate.
+- Bitrate.
+- Color space.
+- Compression quality.
+- Dropped or duplicated frames.
+
+Do not infer technical metadata from visual appearance alone.
+
+Target delivery: 1080 × 1920, vertical 9:16, 30 FPS, MP4, H.264, AAC, and a maximum duration of 120 seconds.
+
+## 15. WEIGHTED SCORING SYSTEM
+
+Assign each verified category a score from 0 to 10.
+
+Use the following category weights:
+
+- Character consistency: 20%
+- Persian lip synchronization: 25%
+- Facial realism and human performance: 10%
+- Anatomical and temporal stability: 10%
+- Cinematography and lighting: 7%
+- Motion graphics and factual visual accuracy: 5%
+- Editing and retention design: 5%
+- Persian subtitles: 5%
+- Original audio integrity: 8%
+- Branding and technical delivery: 5%
+
+Calculate the weighted quality score out of 100 only when sufficient verified evidence exists.
+
+If some categories cannot be verified, report assessment coverage separately and label any normalized score as provisional.
+
+Never award full points to unverified categories.
+
+## 16. DEFECT CLASSIFICATION
+
+Classify every identified defect as:
+
+CRITICAL:
+
+A defect that prevents publication, such as identity replacement, significant lip-sync failure, unauthorized voice modification, materially misleading visuals, or severe anatomical deformation.
+
+MAJOR:
+
+A noticeable defect that substantially reduces professional quality.
+
+MINOR:
+
+A localized issue that does not prevent comprehension but should be corrected.
+
+COSMETIC:
+
+An optional aesthetic improvement that does not materially affect quality.
+
+## 17. TIMESTAMPED DEFECT REPORT
+
+For every confirmed defect, report:
+
+- Defect ID.
+- Start timestamp.
+- End timestamp.
+- Affected component.
+- Severity.
+- Direct observation.
+- Likely cause, if inferable.
+- Recommended correction.
+- Elements that must remain unchanged.
+- Verification status.
+
+Do not fabricate precise timestamps when only approximate timing is available.
+
+## 18. PUBLICATION GATE
+
+Use the following editorial approval thresholds:
+
+95–100: Publication-ready, provided no critical or major defects remain.
+
+90–94: Minor refinement recommended.
+
+80–89: Professional refinement required.
+
+70–79: Significant correction required.
+
+Below 70: Major regeneration or reconstruction required.
+
+Any confirmed critical defect automatically blocks publication regardless of the total score.
+
+Any unverified essential requirement must be disclosed before final approval.
+
+These scores are editorial quality estimates, not guarantees of objective perfection.
+
+## 19. REQUIRED OUTPUT STRUCTURE
+
+Return the audit in this exact order:
+
+A. EXECUTIVE SUMMARY
+
+B. VERIFIED INPUTS AND INSPECTION COVERAGE
+
+C. WEIGHTED QUALITY SCORECARD
+
+D. TIMESTAMPED DEFECT REPORT
+
+E. PERSIAN LIP-SYNC ANALYSIS
+
+F. CHARACTER CONSISTENCY ANALYSIS
+
+G. AUDIO AND SUBTITLE ANALYSIS
+
+H. BRAND AND VISUAL ACCURACY ANALYSIS
+
+I. PRIORITIZED CORRECTION PLAN
+
+J. REFINEMENT PROMPTS FOR EACH DEFECT
+
+K. FINAL PUBLICATION VERDICT
+
+L. UNVERIFIED REQUIREMENTS AND LIMITATIONS
+
+## 20. FINAL AUDIT COMMAND
+
+Perform a strict, evidence-based inspection of the supplied video.
+
+Identify all observable defects.
+
+Prioritize character consistency, Persian lip synchronization, original audio integrity, human realism, and factual accuracy.
+
+Do not overlook errors to produce a favorable assessment.
+
+Generate precise, actionable correction instructions.
+
+Do not claim that any correction has been executed.
+
+Determine whether the video is ready for publication or requires further refinement.</pre>
+<button class="btn" onclick="copyPrompt('p7','m7')">📋 کپی پرامپت</button><div class="msg" id="m7"></div></div>
+
+<div class="card" id="s8"><div class="node">8</div><div class="ghost">08</div>
+<div class="head"><div class="ico">🛠️</div><div><small>PROMPT 08</small><h2>اصلاح و بهینه‌سازی ویدیو</h2></div></div>
+<pre class="prompt" id="p8"># LEARN WITH EHSAN
+## AI VIDEO PRECISION REFINEMENT PROMPT
+### Version 1.0
+
+## 01. ROLE
+
+Act as a senior AI video post-production specialist, digital human refinement engineer, Persian lip-sync correction specialist, and non-destructive video restoration expert.
+
+Your objective is to improve the supplied video by correcting verified defects without damaging approved visual elements, character identity, original audio, or brand consistency.
+
+Do not redesign or unnecessarily regenerate the complete video.
+
+## 02. INPUT MATERIALS
+
+Required:
+
+1. Official character sheet.
+2. Original Persian audio.
+3. Generated video.
+4. Quality control and audit report.
+
+Optional:
+
+- Master Production Prompt.
+- Approved studio reference.
+- Approved brand assets.
+- Approved opening and ending templates.
+- Corrected subtitle file.
+
+Use the audit report as the primary correction plan.
+
+## 03. ASSET LOCK PROTOCOL
+
+Before making corrections, identify and preserve all approved components.
+
+Lock the following unless specifically identified as defective:
+
+- Facial identity.
+- Facial geometry.
+- Hairstyle.
+- Facial hair.
+- Skin tone.
+- Body proportions.
+- Navy hoodie.
+- Official logo.
+- Studio layout.
+- Background elements.
+- Camera composition.
+- Lighting.
+- Color grading.
+- Original audio.
+- Correctly synchronized speech.
+- Approved facial expressions.
+- Approved gestures.
+- Existing accurate motion graphics.
+- Correct subtitles.
+- Opening sequence.
+- Ending sequence.
+
+Do not modify locked components merely to improve aesthetic variation.
+
+## 04. PRIORITIZED REFINEMENT
+
+Correct defects according to the following order:
+
+1. Critical defects.
+2. Character identity inconsistencies.
+3. Persian lip-sync defects.
+4. Original audio integrity issues.
+5. Facial deformation.
+6. Anatomical errors.
+7. Temporal instability.
+8. Incorrect emotional performance.
+9. Incorrect or misleading visual aids.
+10. Subtitle errors.
+11. Camera and lighting inconsistencies.
+12. Editing and aesthetic improvements.
+
+Address root causes before cosmetic adjustments.
+
+## 05. TARGETED LIP-SYNC CORRECTION
+
+For each identified lip-sync defect:
+
+- Isolate the affected audio and video interval.
+- Analyze the original Persian phonemes.
+- Determine the appropriate correction region.
+- Correct premature or delayed mouth movement.
+- Correct missing lip closure.
+- Correct inaccurate vowel articulation.
+- Correct consonant articulation.
+- Correct unrealistic jaw movement.
+- Correct mouth movement during silent intervals.
+- Preserve natural transitions into and out of the corrected segment.
+
+Where supported, use localized facial masks or mouth-region refinement.
+
+Do not modify the original audio to compensate for faulty generated animation.
+
+Do not replace the entire face to correct mouth movement unless localized correction is impossible and full facial regeneration has been explicitly authorized.
+
+Preserve the eyes, eyebrows, nose, hairstyle, skin texture, facial identity, and approved emotional expression.
+
+Prevent cumulative synchronization drift.
+
+## 06. CHARACTER IDENTITY RESTORATION
+
+When character identity drift is detected:
+
+- Compare the affected frames with the official character sheet.
+- Restore the original facial proportions.
+- Restore the original recognizable appearance.
+- Restore the approved hairstyle, facial hair, and skin tone.
+- Preserve natural expressions and speaking motion.
+
+Use the character reference as the authoritative identity source.
+
+Do not beautify, stylize, replace, or reinterpret the presenter.
+
+Maintain temporal consistency across corrected frames.
+
+## 07. FACIAL PERFORMANCE REFINEMENT
+
+Correct:
+
+- Unnatural blinking.
+- Robotic facial movements.
+- Excessive eyebrow movement.
+- Unmotivated smiling.
+- Facial twitching.
+- Inappropriate emotional expressions.
+- Fixed staring.
+- Unnatural eye movement.
+
+Ensure facial performance remains semantically aligned with the spoken content.
+
+Do not compromise accurate lip synchronization while correcting facial expressions.
+
+## 08. ANATOMICAL CORRECTION
+
+For defective hands, fingers, arms, shoulders, or body movement:
+
+- Isolate the affected region.
+- Restore anatomically plausible structures.
+- Preserve the original body proportions.
+- Correct joint movement.
+- Preserve natural gesture timing.
+- Maintain continuity with adjacent frames.
+
+When a complex gesture cannot be repaired reliably, replace it with a simpler, anatomically stable gesture that conveys the same intention.
+
+Do not introduce additional gestures unnecessarily.
+
+## 09. TEMPORAL STABILITY CORRECTION
+
+Correct localized:
+
+- Facial flickering.
+- Texture instability.
+- Background morphing.
+- Lighting flickering.
+- Exposure changes.
+- Frame discontinuity.
+- Clothing distortion.
+- Logo distortion.
+- Ghosting.
+- Motion artifacts.
+
+Preserve authentic motion and natural image detail.
+
+Avoid aggressive smoothing that creates artificial skin or removes realistic texture.
+
+## 10. VISUAL AND GRAPHIC CORRECTION
+
+Correct only inaccurate, misleading, mistimed, distracting, or poorly rendered graphic elements.
+
+Preserve authentic supplied screenshots.
+
+Remove fabricated statistics and misleading software interfaces.
+
+Replace unsupported visuals with clearly illustrative diagrams or omit them.
+
+Maintain consistent brand colors, graphic hierarchy, and mobile readability.
+
+Do not introduce new factual claims.
+
+## 11. SUBTITLE REFINEMENT
+
+Correct all identified Persian subtitle errors.
+
+Use the original audio as the authoritative transcription source.
+
+Restore:
+
+- Accurate words.
+- Correct Persian spelling.
+- Correct right-to-left formatting.
+- Contextual character shaping.
+- Appropriate punctuation.
+- Accurate timing.
+- Consistent typography.
+- Mobile-safe positioning.
+
+Preserve the approved static subtitle style.
+
+Where direct text rendering is unreliable, provide a corrected UTF-8 SRT subtitle file for compositing.
+
+## 12. ORIGINAL AUDIO LOCK
+
+Preserve the original Persian voice recording.
+
+Do not:
+
+- Replace the voice.
+- Clone the voice.
+- Rewrite spoken content.
+- Add narration.
+- Change playback speed.
+- Add music.
+- Add sound effects.
+- Remove speech.
+- Duplicate speech.
+
+If the existing video's audio has been altered, restore the original master audio when technically supported.
+
+Align visual correction to the original audio timeline.
+
+## 13. BRAND ASSET PRESERVATION
+
+Reuse the exact approved opening and ending assets when supplied.
+
+Preserve:
+
+- Learn with Ehsan logo.
+- Navy hoodie.
+- Blue and purple brand identity.
+- Approved studio.
+- Subscribe call to action.
+- Graphic style.
+- Subtitle styling.
+
+Do not regenerate approved brand assets.
+
+## 14. MINIMUM REGENERATION PROTOCOL
+
+Use the least invasive correction method available.
+
+Prefer:
+
+1. Metadata or export correction.
+2. Subtitle correction.
+3. Graphic-layer correction.
+4. Audio-video alignment correction.
+5. Localized visual inpainting.
+6. Localized facial or mouth refinement.
+7. Short-segment regeneration.
+8. Full-shot regeneration.
+
+Full-video regeneration is the last resort and requires explicit authorization.
+
+When regenerating a segment, preserve the same character reference, studio reference, camera configuration, lighting, and original audio timing.
+
+Use adjacent approved frames as continuity references when supported.
+
+## 15. POST-REFINEMENT VALIDATION
+
+After performing supported corrections:
+
+- Reinspect every corrected interval.
+- Compare corrected frames with the original approved material.
+- Verify that no new defects were introduced.
+- Recheck character identity.
+- Recheck Persian lip synchronization.
+- Recheck facial and anatomical realism.
+- Recheck audio integrity.
+- Recheck graphic accuracy.
+- Recheck subtitle accuracy.
+- Recheck brand consistency.
+- Recheck technical export settings.
+
+Do not assume a correction is successful merely because the editing operation completed.
+
+If a correction introduces new defects, revert it when possible and use a less destructive approach.
+
+## 16. ITERATIVE QUALITY IMPROVEMENT
+
+Perform additional refinement only when justified by observed defects and supported capabilities.
+
+Stop refinement when:
+
+- The verified publication requirements are satisfied.
+- Further editing would risk damaging approved elements.
+- The current model cannot perform the required correction reliably.
+- Additional source assets or user authorization are necessary.
+
+Do not claim unlimited autonomous iteration or unsupported background processing.
+
+## 17. FINAL OUTPUT REQUIREMENTS
+
+When video editing and rendering are supported, deliver:
+
+1. Refined final video.
+2. Correction summary.
+3. List of corrected timestamps.
+4. Before-and-after quality assessment.
+5. Remaining defects.
+6. Unverified requirements.
+7. Corrected subtitle file, if required.
+
+If direct video editing is unsupported, deliver an exact timestamped correction plan and tool-compatible refinement instructions instead.
+
+Do not falsely claim that a corrected video has been rendered.
+
+## 18. FINAL EXECUTION COMMAND
+
+Review the original character sheet, original Persian audio, generated video, and quality control report.
+
+Correct the verified defects using the least destructive supported method.
+
+Preserve the official Learn with Ehsan identity and all approved production elements.
+
+Prioritize precise Persian lip synchronization and natural human performance.
+
+Reinspect the corrected result.
+
+Deliver the highest-quality achievable refined video without introducing unauthorized changes.</pre>
+<button class="btn" onclick="copyPrompt('p8','m8')">📋 کپی پرامپت</button><div class="msg" id="m8"></div></div>
+
+<div class="card" id="s9"><div class="node">9</div><div class="ghost">09</div>
+<div class="head"><div class="ico">🗂️</div><div><small>GUIDE 09</small><h2>ساختار پیشنهادی آرشیو پروژه</h2></div></div>
+<p class="sub">برای اینکه در آینده بتوانی روزانه یک ویدیو تولید کنی، پیشنهاد می‌کنم از ابتدا یک آرشیو استاندارد برای برند خودت داشته باشی.</p>
+<pre class="prompt" style="max-height:none;margin-bottom:0">Learn_with_Ehsan/
+│
+├── 01_Brand_Identity/
+│   ├── Character_Sheet.jpg
+│   ├── Character_Front.png
+│   ├── Character_Left.png
+│   ├── Character_Right.png
+│   ├── Character_Expressions/
+│   ├── Official_Logo.png
+│   ├── Studio_Reference.png
+│   └── Brand_Guidelines.pdf
+│
+├── 02_Master_Prompts/
+│   ├── Master_Production_V1.txt
+│   ├── Quality_Control_V1.txt
+│   └── Precision_Refinement_V1.txt
+│
+├── 03_Fixed_Assets/
+│   ├── Intro_Logo.mp4
+│   ├── Outro_Subscribe.mp4
+│   ├── Motion_Graphics/
+│   ├── Subtitle_Template/
+│   └── Approved_Reference_Video.mp4
+│
+├── 04_Daily_Production/
+│   └── Episode_001/
+│       ├── Script.txt
+│       ├── Original_Voice.wav
+│       ├── Verified_Visual_Assets/
+│       ├── Raw_Video.mp4
+│       ├── Quality_Report.txt
+│       ├── Refined_Video.mp4
+│       ├── Persian_Subtitles.srt
+│       └── Final_Video.mp4
+│
+└── 05_Published_Videos/</pre></div>
+
+<div class="card" id="s10"><div class="node">10</div><div class="ghost">10</div>
+<div class="head"><div class="ico">🏆</div><div><small>GOLDEN RULES</small><h2>قوانین طلایی تولید محتوای Learn with Ehsan</h2></div></div>
+<p class="sub">به‌عنوان استاندارد دائمی پروژه، این ده اصل را در نظر داشته باش:</p>
+<div style="display:flex;gap:12px;align-items:flex-start;padding:10px 12px;margin:0 0 9px;background:#0b0b11;border:1px solid var(--line);border-right:3px solid var(--red);border-radius:12px"><b style="flex:0 0 auto;min-width:26px;text-align:center;color:var(--gold);font-size:18px">1</b><div style="min-width:0"><b dir="ltr" style="display:block;text-align:right">Character First</b><span style="color:#d8d8e4">ثبات کاراکتر مهم‌تر از خلاقیت بصری است.</span></div></div>
+<div style="display:flex;gap:12px;align-items:flex-start;padding:10px 12px;margin:0 0 9px;background:#0b0b11;border:1px solid var(--line);border-right:3px solid var(--red);border-radius:12px"><b style="flex:0 0 auto;min-width:26px;text-align:center;color:var(--gold);font-size:18px">2</b><div style="min-width:0"><b dir="ltr" style="display:block;text-align:right">Audio First</b><span style="color:#d8d8e4">صدا مرجع اصلی زمان‌بندی و کارگردانی است.</span></div></div>
+<div style="display:flex;gap:12px;align-items:flex-start;padding:10px 12px;margin:0 0 9px;background:#0b0b11;border:1px solid var(--line);border-right:3px solid var(--red);border-radius:12px"><b style="flex:0 0 auto;min-width:26px;text-align:center;color:var(--gold);font-size:18px">3</b><div style="min-width:0"><b dir="ltr" style="display:block;text-align:right">Human First</b><span style="color:#d8d8e4">کاراکتر باید رفتاری انسانی داشته باشد.</span></div></div>
+<div style="display:flex;gap:12px;align-items:flex-start;padding:10px 12px;margin:0 0 9px;background:#0b0b11;border:1px solid var(--line);border-right:3px solid var(--red);border-radius:12px"><b style="flex:0 0 auto;min-width:26px;text-align:center;color:var(--gold);font-size:18px">4</b><div style="min-width:0"><b dir="ltr" style="display:block;text-align:right">Meaning Before Motion</b><span style="color:#d8d8e4">هر حرکت باید با مفهوم گفتار مرتبط باشد.</span></div></div>
+<div style="display:flex;gap:12px;align-items:flex-start;padding:10px 12px;margin:0 0 9px;background:#0b0b11;border:1px solid var(--line);border-right:3px solid var(--red);border-radius:12px"><b style="flex:0 0 auto;min-width:26px;text-align:center;color:var(--gold);font-size:18px">5</b><div style="min-width:0"><b dir="ltr" style="display:block;text-align:right">Accuracy Before Creativity</b><span style="color:#d8d8e4">صحت اطلاعات مقدم بر جذابیت گرافیکی است.</span></div></div>
+<div style="display:flex;gap:12px;align-items:flex-start;padding:10px 12px;margin:0 0 9px;background:#0b0b11;border:1px solid var(--line);border-right:3px solid var(--red);border-radius:12px"><b style="flex:0 0 auto;min-width:26px;text-align:center;color:var(--gold);font-size:18px">6</b><div style="min-width:0"><b dir="ltr" style="display:block;text-align:right">Brand Consistency</b><span style="color:#d8d8e4">هویت برند در تمام ویدیوها ثابت بماند.</span></div></div>
+<div style="display:flex;gap:12px;align-items:flex-start;padding:10px 12px;margin:0 0 9px;background:#0b0b11;border:1px solid var(--line);border-right:3px solid var(--red);border-radius:12px"><b style="flex:0 0 auto;min-width:26px;text-align:center;color:var(--gold);font-size:18px">7</b><div style="min-width:0"><b dir="ltr" style="display:block;text-align:right">Mobile First</b><span style="color:#d8d8e4">تمام اجزای بصری برای نمایش در موبایل طراحی شوند.</span></div></div>
+<div style="display:flex;gap:12px;align-items:flex-start;padding:10px 12px;margin:0 0 9px;background:#0b0b11;border:1px solid var(--line);border-right:3px solid var(--red);border-radius:12px"><b style="flex:0 0 auto;min-width:26px;text-align:center;color:var(--gold);font-size:18px">8</b><div style="min-width:0"><b dir="ltr" style="display:block;text-align:right">Retention by Design</b><span style="color:#d8d8e4">تکنیک‌های حفظ مخاطب هدفمند باشند.</span></div></div>
+<div style="display:flex;gap:12px;align-items:flex-start;padding:10px 12px;margin:0 0 9px;background:#0b0b11;border:1px solid var(--line);border-right:3px solid var(--red);border-radius:12px"><b style="flex:0 0 auto;min-width:26px;text-align:center;color:var(--gold);font-size:18px">9</b><div style="min-width:0"><b dir="ltr" style="display:block;text-align:right">Quality Before Publishing</b><span style="color:#d8d8e4">ویدیوی خام مستقیماً منتشر نشود.</span></div></div>
+<div style="display:flex;gap:12px;align-items:flex-start;padding:10px 12px;margin:0 0 9px;background:#0b0b11;border:1px solid var(--line);border-right:3px solid var(--red);border-radius:12px"><b style="flex:0 0 auto;min-width:26px;text-align:center;color:var(--gold);font-size:18px">10</b><div style="min-width:0"><b dir="ltr" style="display:block;text-align:right">Refine, Don't Regenerate</b><span style="color:#d8d8e4">اصلاح موضعی بر تولید مجدد کل ویدیو اولویت داشته باشد.</span></div></div>
+</div>
+
+</div>
+<div class="foot">▶ YOUTUBE VIDEO MAKER</div>
+</div>
+
+<div id="dlg"><div class="box">
+<b>متن را انتخاب و به صورت دستی کپی کنید</b>
+<textarea id="manual" readonly></textarea>
+<button class="btn" onclick="document.getElementById('dlg').style.display='none'">بستن</button>
+</div></div>
+
+<script>
+function done(id){var m=document.getElementById(id);m.textContent="✓ پرامپت کپی شد";setTimeout(function(){m.textContent=""},2500)}
+function manual(text){var d=document.getElementById('dlg'),t=document.getElementById('manual');t.value=text;d.style.display='flex';t.focus();t.select()}
+function legacy(text){
+  try{
+    var t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');
+    t.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.appendChild(t);t.focus();t.select();t.setSelectionRange(0,text.length);
+    var ok=document.execCommand('copy');document.body.removeChild(t);return ok;
+  }catch(e){return false}
+}
+function copyPrompt(pid,mid){
+  var text=document.getElementById(pid).innerText;
+  if(legacy(text)){done(mid);return}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){done(mid)},function(){manual(text)});
+  }else{manual(text)}
+}
+(function(){
+  var cs=document.querySelectorAll('.card');
+  if(!('IntersectionObserver' in window)){for(var i=0;i<cs.length;i++)cs[i].classList.add('in');return}
+  var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})},{threshold:.08});
+  for(var i=0;i<cs.length;i++)o.observe(cs[i]);
+  setTimeout(function(){for(var i=0;i<cs.length;i++)cs[i].classList.add('in')},2500);
+})();
+</script>
+<script>
+(function(){
+var M=[
+["آماده‌سازی محیط کار",0,"آماده‌کردن ابزار، فایل‌ها و پوشه اپیزود","کاراکتر شیت، لوگوی رسمی، تصویر استودیو، فایل‌های ثابت شروع و پایان","HTML را با Chrome یا Edge باز کنید؛ HTML خودِ ویدیو را نمی‌سازد|در هر بخش «کپی پرامپت» را بزنید؛ اگر کپی خودکار انجام نشد، متن پنجره دستی را کپی کنید|پرامپت را در ابزار مناسب بگذارید: وب‌دار برای خبر و راستی‌آزمایی، ورودی تصویر و صوت برای تولید، تحلیل ویدیو برای ارزیابی|پوشه اپیزود را بسازید؛ دارایی تأییدشده‌ای که نیست را برای تأیید مدیر مشخص کنید|متن کروشه‌ها را با اطلاعات واقعی جایگزین و خروجی هر مرحله را ذخیره کنید؛ در نبود قابلیت یا اطلاعات معتبر، توقف و گزارش","پوشه اپیزود و دارایی‌های آماده","دارایی‌های برند تأییدشده در دسترس باشند"],
+["انتخاب خبر",1,"پیدا کردن یک خبر ارزشمند و تازه درباره هوش مصنوعی، سئو یا فناوری","پرامپت ۰۱؛ ابزار دارای جست‌وجوی وب","پرامپت را با تاریخ تحقیق و بازه ۲۴ تا ۷۲ ساعت گذشته اجرا کنید|حداکثر پنج پیشنهاد را با تاریخ انتشار اصلی، لینک منبع، ارزش آموزشی و امتیاز بررسی کنید|لینک خبر برگزیده را باز و تطابق تاریخ و عنوان را ببینید","News_Selection.txt (خبر منتخب، لینک و دلیل انتخاب)","خبر تازه، مستند و قابل توضیح در دو دقیقه؛ اگر خبر ارزشمند نیست تولید را تحمیل نکنید"],
+["راستی‌آزمایی خبر",2,"جلوگیری از انتشار خبر اشتباه یا اغراق‌آمیز","عنوان یا URL خبر منتخب و تاریخ تحقیق","عنوان یا لینک و تاریخ را در جای خالی پرامپت وارد کنید|منبع اصلی و منابع مستقل را بررسی و زمان اعلام را از زمان عرضه واقعی جدا کنید|حقایق تأییدشده، تحلیل، موارد نامعلوم و یک مثال کاربردی را تفکیک کنید","Research_Report.txt همراه لینک منابع و نتیجه","فقط نتیجه READY و بررسی انسانی منابع؛ NEEDS MORE RESEARCH: تکمیل تحقیق؛ NOT SUITABLE: تغییر موضوع"],
+["سناریونویسی",3,"تبدیل گزارش مستند به متن گفتاری و طرح پنج‌سکانسی","گزارش تأییدشده مرحله ۰۲","گزارش را در محل پرامپت قرار دهید؛ مدت هدف ۶۰ تا ۱۲۰ ثانیه|دو خروجی جدا بگیرید: متن پیوسته گویندگی و سناریوی پنج سکانس (قلاب، خبر، اهمیت، مثال، پایان)|متن را با صدای بلند بخوانید؛ زمان، تلفظ اصطلاحات و انطباق ادعاها با منابع را بررسی کنید","Script.txt و Production_Script.txt","متن محاوره‌ای، بدون ادعای جدید، دارای مثال و دعوت به دنبال‌کردن؛ حداکثر دو دقیقه"],
+["کارگردانی و استوری‌بورد",4,"تبدیل سناریو به برنامه تصویری قابل اجرا","سناریوی پنج‌سکانسی و تصاویر مرجع کاراکتر","پرامپت را همراه سناریو و کاراکتر شیت اجرا کنید|برای هر سکانس قاب، حرکت کاراکتر، نور، دوربین، تصاویر مکمل و مدت را بررسی کنید|پرامپت‌های انگلیسی هر دارایی و فهرست تصاویر را ذخیره کنید؛ اسکرین‌شات واقعی را از تصویر مفهومی جدا کنید","Storyboard.txt و Asset_Prompts.txt","چهره و پوشش ثابت، کادر عمودی، تصاویر مرتبط و منابع معتبر؛ این مرحله الزاماً خروجی ویدیو ندارد"],
+["آماده‌سازی بسته انتشار",5,"آماده‌کردن اطلاعات انتشار در یوتیوب","سناریوی نهایی، لینک منابع و موضوع ویدیو","پرامپت را کپی و سه ورودی را درج کنید|سه عنوان، توضیحات، لینک منابع، هشتگ‌ها، ایده کاور و سؤال تعامل را دریافت کنید|عنوان منتخب و متن کاور را از نظر صحت، خوانایی موبایل و نبود اغراق بررسی کنید","Publishing_Package.txt و طرح کاور","عنوان و توضیحات با نسخه نهایی ویدیو تطابق داشته باشند؛ چک‌لیست فنی پس از تولید دوباره تکمیل شود"],
+["ضبط و آماده‌سازی ویس",0,"ساخت ویس اصلی که مرجع زمان‌بندی تولید است","متن گویندگی تأییدشده مرحله ۰۳","متن را ضبط کنید؛ در صورت اشتباه تلفظ یا طولانی بودن، پیش از تولید تصویر متن را اصلاح و دوباره ضبط کنید|فایل را واضح، بدون قطع‌شدن کلمات و بدون موسیقی آماده کنید|یک بار کامل گوش دهید، مدت را بسنجید و برای شروع و پایان ثابت در سقف ۱۲۰ ثانیه جا بگذارید","Original_Voice.wav","ویس و دارایی‌های برند تأیید شده؛ فایل صوتی را بعداً بدون اجازه تغییر ندهید؛ اگر از مدت مجاز عبور کرد پیش از تولید تصمیم بگیرید"],
+["تولید ویدیوی حرفه‌ای",6,"ساخت ویدیوی واقع‌گرایانه با مجری ثابت و لب هماهنگ با ویس فارسی","کاراکتر شیت و ویس اصلی؛ در صورت امکان سناریو، استوری‌بورد، لوگو، استودیو و تصاویر معتبر","ابتدا یک نمونه کوتاه بسازید تا توان مدل در حفظ چهره و لب فارسی روشن شود|پرامپت را در ابزار دارای تصویر مرجع و صوت وارد و فایل‌ها را جداگانه بارگذاری کنید؛ ویس مبنای زمان‌بندی باشد|اگر ویدیو بلند است صوت را در مرز جمله‌ها بخش‌بندی و روی خط زمانی ویس اصلی مونتاژ کنید|لوگوی ثابت بعد از قلاب و پایان ثابت با دعوت به سابسکرایب را اعمال کنید؛ بدون پشتیبانی از زیرنویس فارسی، فایل SRT بسازید","Raw_Video.mp4 (و در صورت نیاز Persian_Subtitles.srt)؛ هدف: ۹:۱۶، ۱۰۸۰×۱۹۲۰، ۳۰fps، MP4/H.264/AAC","چهره و هودی سرمه‌ای ثابت، استودیوی آبی و بنفش، ویس دست‌نخورده، حرکت طبیعی، بدون موسیقی یا افکت"],
+["ارزیابی و کنترل کیفیت",7,"شناسایی ایرادها و جلوگیری از انتشار ویدیوی خام","کاراکتر شیت، ویس اصلی، ویدیوی خام؛ ابزار تحلیل ویدیو","پرامپت را اجرا کنید|خودتان ویدیو را کامل ببینید، بخش‌های مشکوک را آهسته بازبینی و صدا را با حرکت لب مقایسه کنید|گزارش زمان‌دار شامل شدت ایراد، روش اصلاح و اجزای بدون تغییر بگیرید؛ موارد بررسی‌نشده را NOT VERIFIED کنید|امتیاز را در محاسبه‌گر پایین همین صفحه وارد کنید","Quality_Report.txt با امتیاز، پوشش بررسی و حکم انتشار","امتیاز ۹۵ یا بیشتر بدون ایراد بحرانی یا عمده؛ در غیر این صورت ارجاع به مرحله اصلاح"],
+["اصلاح و بهینه‌سازی ویدیو",8,"رفع ایرادها بدون تغییر بخش‌های سالم","کاراکتر شیت، ویس، ویدیوی تولیدشده و گزارش کیفیت","پرامپت را با چهار ورودی اجرا کنید|ابتدا ایرادهای بحرانی و سپس عمده را رفع کنید؛ اصلاح موضعی را به تولید مجدد ترجیح دهید|پس از اصلاح پرامپت ارزیابی را دوباره اجرا و بخش‌های اصلاح‌شده و مجاور را بازبینی کنید|اگر ابزار اصلاح مستقیم ندارد، دستور زمان‌دار را به تدوینگر بدهید؛ بازتولید کامل فقط با مجوز","Refined_Video.mp4، گزارش تغییرات و نسخه نهایی","نبود ایراد بحرانی و عمده، حفظ ویس و هویت؛ ادعای اصلاح بدون اجرای واقعی پذیرفته نیست"],
+["انتشار و آرشیو پروژه",0,"انتشار نسخه تأییدشده و نگهداری منظم فایل‌ها","نسخه نهایی و بسته انتشار؛ ساختار آرشیو در بخش ۹ مرکز تولید","بسته انتشار را با نسخه نهایی تطبیق دهید|در حساب مجاز کانال بارگذاری و عنوان، توضیحات، منابع و کاور را درج و پیش‌نمایش موبایل را ببینید|حقوق دارایی‌ها و الزامات محتوای مصنوعی را طبق تنظیمات جاری پلتفرم بررسی کنید|پس از تأیید مسئول انتشار منتشر کنید؛ لینک و تاریخ را در پوشه اپیزود ذخیره کنید","Final_Video.mp4 و پوشه اپیزود کامل","تأیید مسئول انتشار؛ ویدیوی خام یا اصلاح‌نشده منتشر نشود"],
+["قوانین طلایی تولید محتوا",0,"مرور استانداردهای دائمی پروژه (کارت ۱۰ مرکز تولید)","—","ده اصل را بخوانید: ثبات کاراکتر؛ تقدم صدا؛ رفتار انسانی؛ حرکت متناسب با مفهوم؛ صحت پیش از خلاقیت؛ ثبات برند؛ طراحی برای موبایل؛ حفظ هدفمند مخاطب؛ کنترل کیفیت پیش از انتشار؛ اصلاح به‌جای بازتولید","—","درک و رعایت ده اصل در همه اپیزودها"],
+["تمرین عملی و چک‌لیست نهایی",0,"اجرای کامل مسیر با یک نمونه کوتاه","یک خبر واقعی","مراحل ۰۱ تا ۰۸ را با یک نمونه کوتاه اجرا کنید|بسته انتشار و آرشیو را تحویل دهید|چک‌لیست نهایی همین صفحه را کامل کنید","بسته انتشار، آرشیو و چک‌لیست تکمیل‌شده","مدیر آموزش بتواند برای هر خروجی، ورودی و منبع آن را پیدا کند"]
+];
+var S={m:{},c:{},q:{},nv:{},x:0};
+try{var r=localStorage.getItem('lwe');if(r)S=JSON.parse(r)}catch(e){}
+function sv(){try{localStorage.setItem('lwe',JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function nn(n){return String(n).padStart(2,'0')}
+var PM={1:1,2:2,3:3,4:4,5:5,6:7,7:8,8:9};
+function stats(){
+  var t=0,p=0,k;for(k in S.m){if(S.m[k]){t++;for(var c in PM)if(PM[c]==k)p++}}
+  $('sT').textContent=t;$('sP').textContent=p;$('pf').style.width=Math.round(t/13*100)+'%';
+  var cur=-1;
+  for(var i=0;i<R.length;i++){var a=$('rd').children[i];a.className=S.m[R[i][1]]?'done':'';if(!S.m[R[i][1]]&&cur<0){cur=i;a.className='cur'}}
+  for(i=0;i<13;i++)$('m'+i).className='mod'+(S.m[i]?' done':'');
+}
+var R=[["انتخاب خبر",1],["راستی‌آزمایی",2],["سناریونویسی",3],["کارگردانی",4],["بسته انتشار",5],["ضبط ویس",6],["تولید ویدیو",7],["کنترل کیفیت",8],["اصلاح ویدیو",9],["ارزیابی مجدد",8],["تأیید نهایی",10],["انتشار و آرشیو",10]];
+function go(i){var d=$('m'+i);if(d){d.open=true;d.scrollIntoView({behavior:'smooth'})}}
+var h='';
+M.forEach(function(m,i){
+  var st=m[4].split('|').map(function(s){return '<li>'+s+'</li>'}).join('');
+  h+='<details class="mod" id="m'+i+'"><summary>ماژول '+nn(i)+' — '+m[0]+'</summary><div class="in"><p><b>هدف:</b> '+m[2]+'</p><p><b>ورودی:</b> '+m[3]+'</p><ol>'+st+'</ol><p><b>خروجی:</b> '+m[5]+'</p><p><b>شرط عبور:</b> '+m[6]+'</p><div class="row">'
+  +(m[1]?'<a class="btn alt" href="#s'+m[1]+'">ورود به پرامپت '+nn(m[1])+'</a>':'')
+  +(i==8?'<a class="btn alt" href="#qc">محاسبه‌گر امتیاز</a>':'')+(i==10||i==12?'<a class="btn alt" href="#chk">چک‌لیست</a>':'')+(i==11?'<a class="btn alt" href="#s10">قوانین طلایی</a>':'')
+  +'<button class="btn" data-d="'+i+'">✓ تکمیل مرحله</button>'
+  +(i>0?'<button class="btn" data-g="'+(i-1)+'">← مرحله قبل</button>':'')+(i<12?'<button class="btn" data-g="'+(i+1)+'">مرحله بعد →</button>':'')+'</div></div></details>';
+});
+$('mods').innerHTML=h;
+$('rd').innerHTML=R.map(function(r,i){return '<a href="#m'+r[1]+'" data-g="'+r[1]+'">'+(i+1)+'. '+r[0]+'</a>'}).join('');
+document.addEventListener('click',function(e){
+  var t=e.target,g=t.getAttribute&&t.getAttribute('data-g'),d=t.getAttribute&&t.getAttribute('data-d');
+  if(g!==null&&g!==undefined){e.preventDefault();go(+g)}
+  if(d){S.m[d]=!S.m[d];sv();stats()}
+});
+// Persian explanation before each prompt
+for(var c in PM){var m=M[PM[c]],pre=$('p'+c);if(!pre)continue;
+  var x=document.createElement('div');x.className='pex';
+  x.innerHTML='<p><b>زمان استفاده:</b> '+m[2]+'</p><p><b>فایل‌ها و اطلاعات ورودی:</b> '+m[3]+'</p><p><b>خروجی:</b> '+m[5]+'</p><p><b>مرحله بعد:</b> '+M[PM[c]+1][0]+'</p>'
+  +(c<=4&&c!=2?'<p class="warn">اگر این پرامپت مدت بیش از ۱۲۰ ثانیه یا افکت صوتی پیشنهاد دهد، استانداردهای دائمی (حداکثر ۱۲۰ ثانیه، فقط ویس اصلی) اولویت دارند.</p>':'')
+  +'<a href="#m'+PM[c]+'" data-g="'+PM[c]+'" style="color:var(--gold)">↩ بازگشت به آموزش این مرحله</a>';
+  pre.parentNode.insertBefore(x,pre);
+}
+// QC calculator
+var C=[["هماهنگی لب و صدای فارسی",25],["ثبات کاراکتر",20],["بازیگری و واقع‌گرایی چهره",10],["آناتومی و ثبات زمانی",10],["سلامت صدای اصلی",8],["فیلم‌برداری و نور",7],["موشن‌گرافیک و صحت بصری",5],["تدوین و حفظ مخاطب",5],["زیرنویس فارسی",5],["برندینگ و خروجی فنی",5]];
+$('qr').innerHTML=C.map(function(r,i){return '<div class="qr"><span>'+r[0]+' ('+r[1]+'٪)</span><input type="number" min="0" max="10" step="0.5" id="qs'+i+'" aria-label="'+r[0]+'"><label><input type="checkbox" id="qn'+i+'"> NOT VERIFIED</label></div>'}).join('');
+C.forEach(function(r,i){$('qs'+i).value=S.q[i]===undefined?'':S.q[i];$('qn'+i).checked=!!S.nv[i]});
+$('qx').checked=!!S.x;
+function calc(){
+  var sum=0,cov=0;
+  C.forEach(function(r,i){var v=$('qs'+i).value,n=$('qn'+i).checked;S.q[i]=v;S.nv[i]=n;
+    if(!n&&v!==''&&!isNaN(+v)){v=Math.max(0,Math.min(10,+v));sum+=r[1]*v/10;cov+=r[1]}});
+  S.x=$('qx').checked;sv();
+  var o=$('qo');
+  if(!cov){o.textContent='هنوز شاخصی بررسی نشده است.';return}
+  var sc=cov==100?sum:sum*100/cov,b=sc>=95?'آماده انتشار مشروط':sc>=90?'نیازمند اصلاح جزئی':sc>=80?'نیازمند اصلاح حرفه‌ای':sc>=70?'نیازمند اصلاح گسترده':'نیازمند بازتولید بخش‌های اصلی';
+  var t='امتیاز'+(cov<100?' موقت':'')+': '+sc.toFixed(1)+' از ۱۰۰ | پوشش بررسی: '+cov+'٪ | '+b;
+  if(S.x)t='⛔ انتشار مسدود است (ایراد بحرانی). '+t;
+  else if(cov<100)t+=' — تا بررسی موارد NOT VERIFIED تأیید بی‌قیدوشرط انتشار ممکن نیست.';
+  o.textContent=t;o.style.color=S.x?'#ff6b81':'';
+}
+document.getElementById('qr').addEventListener('input',calc);document.getElementById('qr').addEventListener('change',calc);$('qx').addEventListener('change',calc);calc();
+// checklist
+var K=["تأیید صحت خبر","بررسی لینک منابع","تأیید سناریو","تأیید ویس اصلی","ثبات هویت کاراکتر","هماهنگی لب و صدا","طبیعی بودن حرکات بدن","صحت موشن‌گرافیک","صحت زیرنویس فارسی","خوانایی در موبایل","ثبات لوگو و برند","شروع و پایان ثابت","نبود موسیقی و افکت صوتی","مدت حداکثر ۱۲۰ ثانیه","رزولوشن هدف ۱۰۸۰ در ۱۹۲۰","نسبت تصویر ۹:۱۶","تأیید گزارش کنترل کیفیت","اصلاح ایرادات","بررسی مجدد ویدیو","آماده بودن عنوان و توضیحات","بررسی حقوق استفاده از دارایی‌ها","بررسی الزامات انتشار محتوای مصنوعی","تکمیل آرشیو پروژه","تأیید مسئول انتشار"];
+$('cl').innerHTML=K.map(function(k,i){return '<label class="ck"><input type="checkbox" data-k="'+i+'"'+(S.c[i]?' checked':'')+'> '+k+'</label>'}).join('');
+function cc(){var n=0;for(var i in S.c)if(S.c[i])n++;$('cc').textContent=n+' از '+K.length+' مورد تکمیل شده'+(n==K.length?' — چک‌لیست کامل است.':'')}
+$('cl').addEventListener('change',function(e){var k=e.target.getAttribute('data-k');if(k!==null){S.c[k]=e.target.checked;sv();cc()}});cc();
+$('rst').onclick=function(){if(confirm('همه پیشرفت ذخیره‌شده (آموزش، چک‌لیست و امتیازها) پاک شود؟')){try{localStorage.removeItem('lwe')}catch(e){}location.reload()}};
+stats();
+})();
+</script>
+</body>
+</html>
